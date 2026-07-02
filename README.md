@@ -240,35 +240,6 @@ Typical outputs include:
 - Ramp-subset metrics use the 75th percentile of ramp magnitude in the test subset.
 - Default horizons are `[10, 20, 30, 60]` minutes, represented internally by `[1, 2, 3, 6]` 10-minute steps.
 
-## GitHub repository description
-
-Use the following text in the GitHub repository **About** field:
-
-```text
-E-SPIKE-X: residual-gated spiking event fusion for ramp- and uncertainty-aware multi-horizon solar irradiance forecasting from SRRL BMS/ASI-16 data.
-```
-
-Suggested GitHub topics:
-
-```text
-solar-forecasting, solar-irradiance, all-sky-imager, photovoltaic, ramp-forecasting, spiking-neural-networks, snntorch, pytorch, probabilistic-forecasting, quantile-regression, event-based-vision, residual-learning, multimodal-learning
-```
-
-## Citation
-
-If you use this repository, please cite the manuscript and the public SRRL/MIDC data sources. A machine-readable citation file is provided in `CITATION.cff`.
-
-Data citation for BMS:
-
-```text
-Andreas, A.; Stoffel, T. (1981). NREL Solar Radiation Research Laboratory (SRRL): Baseline Measurement System (BMS); Golden, Colorado (Data). NREL Report No. DA-5500-56488. doi:10.5439/1052221.
-```
-
-SRRL ASI-16 data source:
-
-```text
-National Renewable Energy Laboratory. SRRL ASI-16 All-Sky Imager Data. https://midcdmz.nlr.gov/apps/sitehome.pl?site=SRRLASI
-```
 
 ## License
 
