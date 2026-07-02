@@ -240,11 +240,23 @@ Typical outputs include:
 - Ramp-subset metrics use the 75th percentile of ramp magnitude in the test subset.
 - Default horizons are `[10, 20, 30, 60]` minutes, represented internally by `[1, 2, 3, 6]` 10-minute steps.
 
-
+## Citation
+If you use this repository, please cite the manuscript and the public SRRL/MIDC data sources. A machine-readable citation file is provided in `CITATION.cff`.
+Data citation for BMS:
+```text
+Andreas, A.; Stoffel, T. (1981). NREL Solar Radiation Research Laboratory (SRRL): Baseline Measurement System (BMS); Golden, Colorado (Data). NREL Report No. DA-5500-56488. doi:10.5439/1052221.
+```
+SRRL ASI-16 data source:
+```text
+National Renewable Energy Laboratory. SRRL ASI-16 All-Sky Imager Data. https://midcdmz.nlr.gov/apps/sitehome.pl?site=SRRLASI
+```
 ## License
-
 The source code in this repository is released under the MIT License. See `LICENSE`.
-
 The SRRL/MIDC data are not redistributed in this repository and remain subject to the terms and citation requirements of the original data provider.
+## Contact
+Bahgat Ayasi  
+Department of Computer System Engineering, Arab American University (AAUP), Jenin, Palestine  
+Department of Computer Science, University of Jaen, Spain  
+Email: ba000034@red.ujaen.es , bahgat.ayasi@aaup.edu
 
 
