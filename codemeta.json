@@ -1,0 +1,41 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "E-SPIKE-X",
+  "description": "Residual-gated spiking event fusion for ramp- and uncertainty-aware multi-horizon solar irradiance forecasting from SRRL BMS and ASI-16 data.",
+  "codeRepository": "https://github.com/bahgatayasi-lab/E-SPIKE-X",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "programmingLanguage": "Python",
+  "runtimePlatform": "Python >=3.10; Google Colab supported",
+  "applicationCategory": "Solar irradiance forecasting; photovoltaic ramp forecasting; probabilistic forecasting",
+  "keywords": [
+    "solar irradiance forecasting",
+    "all-sky imager",
+    "spiking neural networks",
+    "snnTorch",
+    "PyTorch",
+    "quantile regression",
+    "photovoltaic ramp events",
+    "multimodal learning"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Bahgat",
+      "familyName": "Ayasi",
+      "email": "ba000034@red.ujaen.es",
+      "identifier": "https://orcid.org/0000-0003-3430-9260"
+    },
+    {
+      "@type": "Person",
+      "givenName": "Angel M.",
+      "familyName": "Garcia-Vico",
+      "email": "agvico@ujaen.es",
+      "identifier": "https://orcid.org/0000-0003-1583-2128"
+    }
+  ],
+  "dateCreated": "2026-07-02",
+  "version": "0.1.0",
+  "isPartOf": "E-SPIKE-X manuscript submitted to Solar Energy",
+  "referencePublication": "E-SPIKE-X: Residual-Gated Spiking Event Fusion for Ramp- and Uncertainty-Aware Multi-Horizon Solar Irradiance Forecasting"
+}

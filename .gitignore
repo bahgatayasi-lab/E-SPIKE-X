@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Data and generated outputs
+data/zips/*
+data/csv/*
+!data/zips/.gitkeep
+!data/csv/.gitkeep
+cache/images/*
+!cache/images/.gitkeep
+runs/*
+!runs/.gitkeep
+figures/*
+!figures/.gitkeep
+
+# Large model/checkpoint outputs
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
