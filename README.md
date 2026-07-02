@@ -247,9 +247,4 @@ The source code in this repository is released under the MIT License. See `LICEN
 
 The SRRL/MIDC data are not redistributed in this repository and remain subject to the terms and citation requirements of the original data provider.
 
-## Contact
 
-Bahgat Ayasi  
-Department of Computer System Engineering, Arab American University (AAUP), Jenin, Palestine  
-Department of Computer Science, University of Jaen, Spain  
-Email: ba000034@red.ujaen.es
