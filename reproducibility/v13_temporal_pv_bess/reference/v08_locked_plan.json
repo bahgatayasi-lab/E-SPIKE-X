@@ -1,0 +1,472 @@
+{
+  "code": {
+    "common.py": "88c0f93b57e03d6ffa0b01dfd8bb64d81ec2cfe59ad9b345a2f062e97c51c76f",
+    "mpc.py": "96bd8b34c237b7c829f04004ae04f65d15ecb9d09bcdb085bc575e0cfd5045ab",
+    "physics.py": "7bfba74d439e546fb1de7cc5af8db5e67c86d57dab46c7974400df804f7aa3e8",
+    "prepare.py": "3d1d3489e532abf1fc15c5ee23f597742010d5d715d4478201b4a84f5b6e15ab",
+    "replay.py": "9654b6092dee072fcdaa74fd80ffb66e9167efb09e819508c5a67a073bee3c2d",
+    "run_pv_bess.py": "a3210e49e82d10a3008cbc2274968c34122683ba901f5044087b8ef1820f326f"
+  },
+  "environment": {
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "platform": "Linux",
+    "python": "3.13.18",
+    "scipy": "1.17.0"
+  },
+  "identity": "6c6de2ef9a1a50216f77fc5c0af236b7fae7b90280f9ca321c06caf08a8bda8b",
+  "plan": {
+    "actual_ghi_column": "Global CMP22 (vent/cor) [W/m^2]",
+    "actual_time_convention": "Record at t represents minute [t,t+1); zero latency assumed, not verified",
+    "actual_valid_range_wm2": [
+      -20,
+      2000
+    ],
+    "battery_base": {
+      "capacity_kwh": 500.0,
+      "eta_roundtrip": 0.9,
+      "power_kw": 500.0,
+      "soc_initial": 0.5,
+      "soc_max": 0.8,
+      "soc_min": 0.2
+    },
+    "control": {
+      "curtailment_weight": 1.0,
+      "feasibility_tolerance_pu": 2e-06,
+      "horizon_steps": 6,
+      "mip_rel_gap": 1e-08,
+      "ramp_weight": 1000.0,
+      "shortfall_weight": 1000.0,
+      "solver_time_limit_seconds": 60.0,
+      "step_minutes": 10,
+      "terminal_weight": 0.25,
+      "throughput_weight": 0.01
+    },
+    "expected_split_counts": {
+      "calibration": 651,
+      "test": 971,
+      "train": 5720,
+      "validation": 613
+    },
+    "expected_test_issues": 971,
+    "expected_trajectories": 105,
+    "forecast_fallback": "Current measured GHI persistence at exact issue times lacking forecasts",
+    "inference": "Retrospective; no independent confirmation, equipment or regulatory validation",
+    "initial_grid_kw": 0.0,
+    "methods": [
+      {
+        "family": "numeric_cloud",
+        "id": "numeric_cloud_seed0",
+        "policy": "mpc",
+        "seed": 0,
+        "source_run": "image_numeric_snn_events_ghi_cloud_point_seed0",
+        "stage": "v03_gpu"
+      },
+      {
+        "family": "numeric_cloud",
+        "id": "numeric_cloud_seed1",
+        "policy": "mpc",
+        "seed": 1,
+        "source_run": "image_numeric_snn_events_ghi_cloud_point_seed1",
+        "stage": "v03_gpu"
+      },
+      {
+        "family": "numeric_cloud",
+        "id": "numeric_cloud_seed2",
+        "policy": "mpc",
+        "seed": 2,
+        "source_run": "image_numeric_snn_events_ghi_cloud_point_seed2",
+        "stage": "v03_gpu"
+      },
+      {
+        "family": "cnn_rgb",
+        "id": "cnn_rgb_seed0",
+        "policy": "mpc",
+        "seed": 0,
+        "source_run": "image_direct_fusion_cnn_rgb_ghi_cloud_point_seed0",
+        "stage": "v03_gpu"
+      },
+      {
+        "family": "cnn_rgb",
+        "id": "cnn_rgb_seed1",
+        "policy": "mpc",
+        "seed": 1,
+        "source_run": "image_direct_fusion_cnn_rgb_ghi_cloud_point_seed1",
+        "stage": "v03_gpu"
+      },
+      {
+        "family": "cnn_rgb",
+        "id": "cnn_rgb_seed2",
+        "policy": "mpc",
+        "seed": 2,
+        "source_run": "image_direct_fusion_cnn_rgb_ghi_cloud_point_seed2",
+        "stage": "v03_gpu"
+      },
+      {
+        "family": "snn_joint_gated",
+        "id": "snn_joint_gated_seed0",
+        "policy": "mpc",
+        "seed": 0,
+        "source_run": "image_residual_gated_snn_events_ghi_cloud_point_seed0",
+        "stage": "v03_gpu"
+      },
+      {
+        "family": "snn_joint_gated",
+        "id": "snn_joint_gated_seed1",
+        "policy": "mpc",
+        "seed": 1,
+        "source_run": "image_residual_gated_snn_events_ghi_cloud_point_seed1",
+        "stage": "v03_gpu"
+      },
+      {
+        "family": "snn_joint_gated",
+        "id": "snn_joint_gated_seed2",
+        "policy": "mpc",
+        "seed": 2,
+        "source_run": "image_residual_gated_snn_events_ghi_cloud_point_seed2",
+        "stage": "v03_gpu"
+      },
+      {
+        "family": "wacnn_adapted",
+        "id": "wacnn_adapted_seed0",
+        "policy": "mpc",
+        "seed": 0,
+        "source_run": "wacnn_adapted_lr0.0003_seed0",
+        "stage": "v06_external_gate"
+      },
+      {
+        "family": "wacnn_adapted",
+        "id": "wacnn_adapted_seed1",
+        "policy": "mpc",
+        "seed": 1,
+        "source_run": "wacnn_adapted_lr0.0003_seed1",
+        "stage": "v06_external_gate"
+      },
+      {
+        "family": "wacnn_adapted",
+        "id": "wacnn_adapted_seed2",
+        "policy": "mpc",
+        "seed": 2,
+        "source_run": "wacnn_adapted_lr0.0003_seed2",
+        "stage": "v06_external_gate"
+      },
+      {
+        "family": "tmmf_adapted",
+        "id": "tmmf_adapted_seed0",
+        "policy": "mpc",
+        "seed": 0,
+        "source_run": "tmmf_adapted_lr0.001_seed0",
+        "stage": "v06_external_gate"
+      },
+      {
+        "family": "tmmf_adapted",
+        "id": "tmmf_adapted_seed1",
+        "policy": "mpc",
+        "seed": 1,
+        "source_run": "tmmf_adapted_lr0.001_seed1",
+        "stage": "v06_external_gate"
+      },
+      {
+        "family": "tmmf_adapted",
+        "id": "tmmf_adapted_seed2",
+        "policy": "mpc",
+        "seed": 2,
+        "source_run": "tmmf_adapted_lr0.001_seed2",
+        "stage": "v06_external_gate"
+      },
+      {
+        "family": "snn_frozen_no_penalty_p50",
+        "id": "snn_frozen_no_penalty_p50_seed0",
+        "policy": "mpc",
+        "seed": 0,
+        "source_run": "frozen_quantile_penalty0_seed0",
+        "stage": "v06_external_gate"
+      },
+      {
+        "family": "snn_frozen_no_penalty_p50",
+        "id": "snn_frozen_no_penalty_p50_seed1",
+        "policy": "mpc",
+        "seed": 1,
+        "source_run": "frozen_quantile_penalty0_seed1",
+        "stage": "v06_external_gate"
+      },
+      {
+        "family": "snn_frozen_no_penalty_p50",
+        "id": "snn_frozen_no_penalty_p50_seed2",
+        "policy": "mpc",
+        "seed": 2,
+        "source_run": "frozen_quantile_penalty0_seed2",
+        "stage": "v06_external_gate"
+      },
+      {
+        "family": "persistence",
+        "id": "persistence",
+        "policy": "mpc",
+        "seed": null
+      },
+      {
+        "family": "reactive",
+        "id": "reactive",
+        "policy": "reactive",
+        "seed": null
+      },
+      {
+        "family": "unbuffered",
+        "id": "unbuffered",
+        "policy": "unbuffered",
+        "seed": null
+      }
+    ],
+    "planning_interpolation": "GHI at future minute-block midpoints; nonlinear PV then block mean",
+    "plant": {
+      "ambient_c": 20.0,
+      "eta_nom": 0.96,
+      "eta_ref": 0.9637,
+      "gamma": -0.004,
+      "losses": 0.14,
+      "noct_c": 45.0,
+      "pac_kw": 1000.0,
+      "pdc_kw": 1200.0
+    },
+    "replay_scope": "Whole local calendar days, continuous across nights; no SOC resets",
+    "scenarios": [
+      {
+        "capacity_kwh": 500.0,
+        "name": "primary",
+        "power_kw": 500.0,
+        "ramp_kw_per_min": 10.0
+      },
+      {
+        "capacity_kwh": 250.0,
+        "name": "energy_small",
+        "power_kw": 500.0,
+        "ramp_kw_per_min": 10.0
+      },
+      {
+        "capacity_kwh": 1000.0,
+        "name": "energy_large",
+        "power_kw": 500.0,
+        "ramp_kw_per_min": 10.0
+      },
+      {
+        "capacity_kwh": 500.0,
+        "name": "ramp_tight",
+        "power_kw": 500.0,
+        "ramp_kw_per_min": 5.0
+      },
+      {
+        "capacity_kwh": 500.0,
+        "name": "ramp_relaxed",
+        "power_kw": 500.0,
+        "ramp_kw_per_min": 20.0
+      }
+    ],
+    "target_sampling": "Ten midpoint targets per applied 10-minute linear segment",
+    "target_tolerance_wm2": 0.001,
+    "timezone": "Etc/GMT+7",
+    "version": "0.8.1"
+  },
+  "sources": [
+    {
+      "bytes": 144806967,
+      "relative_path": "revisions/v03_gpu/image_cohort/image_matched.npz",
+      "sha256": "27d926defafa462bb04d35e8601e513380a4ca81a47ddca186a78be548b69581"
+    },
+    {
+      "bytes": 4476,
+      "relative_path": "revisions/v06_external_gate/audit/selection.json",
+      "sha256": "de2960bb90ab00417166175401bfa976671f3f507ac4b87f8edaac52fdcbc473"
+    },
+    {
+      "bytes": 131778,
+      "relative_path": "revisions/v03_gpu/runs/image_numeric_snn_events_ghi_cloud_point_seed0/predictions_test.csv",
+      "sha256": "d03cc7f2c9f9f947817078529b1f1448fad24a2726f7ebb51da5fff0aeda886e"
+    },
+    {
+      "bytes": 2237,
+      "relative_path": "revisions/v03_gpu/runs/image_numeric_snn_events_ghi_cloud_point_seed0/config.json",
+      "sha256": "f81f2c61952d0180d47c1d572864af70a047aeab56dcafea0cf763c82146ae92"
+    },
+    {
+      "bytes": 131820,
+      "relative_path": "revisions/v03_gpu/runs/image_numeric_snn_events_ghi_cloud_point_seed1/predictions_test.csv",
+      "sha256": "a50b5cd359f27cec1b1ec2e7fd47829b5aebfd27d400ca73ab5932c980f787c8"
+    },
+    {
+      "bytes": 2237,
+      "relative_path": "revisions/v03_gpu/runs/image_numeric_snn_events_ghi_cloud_point_seed1/config.json",
+      "sha256": "182003289dffee835d2bae437e6383f2cb7219f25542d6854af56b2fe3ca1a49"
+    },
+    {
+      "bytes": 131786,
+      "relative_path": "revisions/v03_gpu/runs/image_numeric_snn_events_ghi_cloud_point_seed2/predictions_test.csv",
+      "sha256": "a0bbf80806ed49410f50efeb6eab28d8c0c28e812dfb8f463fab3c2272c6b7ed"
+    },
+    {
+      "bytes": 2237,
+      "relative_path": "revisions/v03_gpu/runs/image_numeric_snn_events_ghi_cloud_point_seed2/config.json",
+      "sha256": "1dab1ee41ecf0be0dc06758b75275daa75c0fe48be9e0c7626d4f487dedf6970"
+    },
+    {
+      "bytes": 131647,
+      "relative_path": "revisions/v03_gpu/runs/image_direct_fusion_cnn_rgb_ghi_cloud_point_seed0/predictions_test.csv",
+      "sha256": "0eb9548a561f3e631d3ad91704ba77f985d12ecd6b67e5e716dcec314bf69e1b"
+    },
+    {
+      "bytes": 2240,
+      "relative_path": "revisions/v03_gpu/runs/image_direct_fusion_cnn_rgb_ghi_cloud_point_seed0/config.json",
+      "sha256": "f27351acf52506257e6c29493c9511ca764bb6bf3c664aa085aa51497e50c75c"
+    },
+    {
+      "bytes": 131696,
+      "relative_path": "revisions/v03_gpu/runs/image_direct_fusion_cnn_rgb_ghi_cloud_point_seed1/predictions_test.csv",
+      "sha256": "ed2f7006f73d8e8222596f5e8f5f8cb9dd32724941e11dce2c8c0001c40cad9a"
+    },
+    {
+      "bytes": 2240,
+      "relative_path": "revisions/v03_gpu/runs/image_direct_fusion_cnn_rgb_ghi_cloud_point_seed1/config.json",
+      "sha256": "4d6a821b7824998f99dc8236fef524a351200e46f034869d7e22a92e01f31fa5"
+    },
+    {
+      "bytes": 131718,
+      "relative_path": "revisions/v03_gpu/runs/image_direct_fusion_cnn_rgb_ghi_cloud_point_seed2/predictions_test.csv",
+      "sha256": "bf5b34a51bc50dcb71ab3b09ed8b2640f144828e1f0a7215a52f5759527ebf64"
+    },
+    {
+      "bytes": 2240,
+      "relative_path": "revisions/v03_gpu/runs/image_direct_fusion_cnn_rgb_ghi_cloud_point_seed2/config.json",
+      "sha256": "a46d54620836c5e222c5471cfa32aff7da0a2311038068e110c0729e06569f89"
+    },
+    {
+      "bytes": 287250,
+      "relative_path": "revisions/v03_gpu/runs/image_residual_gated_snn_events_ghi_cloud_point_seed0/predictions_test.csv",
+      "sha256": "2b515d7fcc4f83e6984772a12abde14f6a91f845ee4cfd917f9589a5e40efaf0"
+    },
+    {
+      "bytes": 2244,
+      "relative_path": "revisions/v03_gpu/runs/image_residual_gated_snn_events_ghi_cloud_point_seed0/config.json",
+      "sha256": "c8e334389c7206f73354cf3fbc2fd0095ed79efffc74ab15232745da5c72123f"
+    },
+    {
+      "bytes": 287054,
+      "relative_path": "revisions/v03_gpu/runs/image_residual_gated_snn_events_ghi_cloud_point_seed1/predictions_test.csv",
+      "sha256": "817f21160555eda83d1cbe02754dbb3127a4804f5f24fa1369ba837eee1ee2ba"
+    },
+    {
+      "bytes": 2244,
+      "relative_path": "revisions/v03_gpu/runs/image_residual_gated_snn_events_ghi_cloud_point_seed1/config.json",
+      "sha256": "36b8fa794388e061f791a26081f687d17949ba2cf141da046647fd581dfbdfde"
+    },
+    {
+      "bytes": 287444,
+      "relative_path": "revisions/v03_gpu/runs/image_residual_gated_snn_events_ghi_cloud_point_seed2/predictions_test.csv",
+      "sha256": "6742d7caba71ca52b1012e4bf2c6176d14b1df65573da066f7c52bc2e8ad6ce3"
+    },
+    {
+      "bytes": 2244,
+      "relative_path": "revisions/v03_gpu/runs/image_residual_gated_snn_events_ghi_cloud_point_seed2/config.json",
+      "sha256": "beda6132da776ea38676293b8a57595d0c910033e04727c57ad17d198ab99098"
+    },
+    {
+      "bytes": 170840,
+      "relative_path": "revisions/v06_external_gate/runs/wacnn_adapted_lr0.0003_seed0/predictions_test.csv",
+      "sha256": "f15171b696992e627f0be50c71c21dd41e9db583f709257ae4785358375e45da"
+    },
+    {
+      "bytes": 3516,
+      "relative_path": "revisions/v06_external_gate/runs/wacnn_adapted_lr0.0003_seed0/config.json",
+      "sha256": "c989a2013689a134599725dd0531bc3fa90b048f0a2562329ee7603bb3496425"
+    },
+    {
+      "bytes": 170846,
+      "relative_path": "revisions/v06_external_gate/runs/wacnn_adapted_lr0.0003_seed1/predictions_test.csv",
+      "sha256": "f8b5e9f94c6e293d9b7de92b24fa82249448e814b54423585636471399fb0dce"
+    },
+    {
+      "bytes": 3516,
+      "relative_path": "revisions/v06_external_gate/runs/wacnn_adapted_lr0.0003_seed1/config.json",
+      "sha256": "064b1669e7ba339a5b40d51723519c7d9879fb18a3b5cac82b1da2ed5d5ade99"
+    },
+    {
+      "bytes": 170883,
+      "relative_path": "revisions/v06_external_gate/runs/wacnn_adapted_lr0.0003_seed2/predictions_test.csv",
+      "sha256": "9b4ad48324d67518aff10cc7771e5fbdc35603f9868d1cf40b89c09adbfc9442"
+    },
+    {
+      "bytes": 3516,
+      "relative_path": "revisions/v06_external_gate/runs/wacnn_adapted_lr0.0003_seed2/config.json",
+      "sha256": "b961546670b399d4dfb40a20c083ddf3087de0121f50c7080207708c92810c9a"
+    },
+    {
+      "bytes": 170696,
+      "relative_path": "revisions/v06_external_gate/runs/tmmf_adapted_lr0.001_seed0/predictions_test.csv",
+      "sha256": "cf7be448c54abbb2bd581a3e7467bebcea2aab4b0f508e83fe90550865c06c19"
+    },
+    {
+      "bytes": 3995,
+      "relative_path": "revisions/v06_external_gate/runs/tmmf_adapted_lr0.001_seed0/config.json",
+      "sha256": "d2ecabb1c8c67b5b1aec744b70ef85b71988a32021a97631a9e34e7cdc46bb4d"
+    },
+    {
+      "bytes": 170713,
+      "relative_path": "revisions/v06_external_gate/runs/tmmf_adapted_lr0.001_seed1/predictions_test.csv",
+      "sha256": "0a0ca0a1c8d2ed1e5194c04e309985cad16ccd20df26b0d422bb08b2bb4f5201"
+    },
+    {
+      "bytes": 3995,
+      "relative_path": "revisions/v06_external_gate/runs/tmmf_adapted_lr0.001_seed1/config.json",
+      "sha256": "9ac50aff7804ad186ece8783d1e3fe9d83602362179e27fa22320da48cce4821"
+    },
+    {
+      "bytes": 170746,
+      "relative_path": "revisions/v06_external_gate/runs/tmmf_adapted_lr0.001_seed2/predictions_test.csv",
+      "sha256": "364120a111fb29e456cc8bd0ec0892a6fb660769bc2ade7dcafb9aa555b9e83b"
+    },
+    {
+      "bytes": 3995,
+      "relative_path": "revisions/v06_external_gate/runs/tmmf_adapted_lr0.001_seed2/config.json",
+      "sha256": "f06dc7176a1a077ce28140f2d209d1ec1f76dd8f64956ef1de6ebdda35f2c0c4"
+    },
+    {
+      "bytes": 1479349,
+      "relative_path": "revisions/v06_external_gate/runs/frozen_quantile_penalty0_seed0/predictions_test.csv",
+      "sha256": "f569d24721df45b7228e55e57b08424c61c80e45cb9efdba80c73abac7e6b055"
+    },
+    {
+      "bytes": 3609,
+      "relative_path": "revisions/v06_external_gate/runs/frozen_quantile_penalty0_seed0/config.json",
+      "sha256": "44022d1f394502ba02855f7197262edce560eaac50a49244ca791e049c11ab36"
+    },
+    {
+      "bytes": 1475518,
+      "relative_path": "revisions/v06_external_gate/runs/frozen_quantile_penalty0_seed1/predictions_test.csv",
+      "sha256": "a5977438cbd37dfb128f9bbd1f9c08e30c60889255ca613754b72746e58db1c1"
+    },
+    {
+      "bytes": 3609,
+      "relative_path": "revisions/v06_external_gate/runs/frozen_quantile_penalty0_seed1/config.json",
+      "sha256": "57726938e486e2e23b66d59b40accf8e20a83cbd16f905cc80fe8c17f55f49f3"
+    },
+    {
+      "bytes": 1479897,
+      "relative_path": "revisions/v06_external_gate/runs/frozen_quantile_penalty0_seed2/predictions_test.csv",
+      "sha256": "2f75bbebe0a89a345c54151524f2e266943549a5490b800db37f44c19bee73c4"
+    },
+    {
+      "bytes": 3609,
+      "relative_path": "revisions/v06_external_gate/runs/frozen_quantile_penalty0_seed2/config.json",
+      "sha256": "b47b5c5807280630eeb7386356a3228dc7a106a68046769a58eac8ce08a306eb"
+    },
+    {
+      "bytes": 72710396,
+      "relative_path": "data/csv/GHI-4-2026.csv",
+      "sha256": "06da7493574d3aa9f6db77834a777f0a43e975166fe3f0c0a7d0a9c7aa41c24b"
+    },
+    {
+      "bytes": 55503403,
+      "relative_path": "data/csv/GHI-5-2026.csv",
+      "sha256": "cec56681039f32517bbcb1c726de5eefe6569ddd8f7d281d6b4f4f21811447e8"
+    }
+  ]
+}

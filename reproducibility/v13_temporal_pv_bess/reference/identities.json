@@ -1,0 +1,13 @@
+{
+  "v08_evidence_sha256": "d91d26ebb11c64df8d750b12f795062e083d508f30e1001344fd968ed363b0ac",
+  "v08_lock_sha256": "47050a033852d7707d3da1de90b66b567761d60ed89d5c2f44bae4e1ce645a95",
+  "temporal_evidence_sha256": "1c7475f731807ec116c5f9cb931f3b19cf0be260e720ad2cb2204c0549d3f9bf",
+  "legacy_code_sha256": {
+    "common.py": "88c0f93b57e03d6ffa0b01dfd8bb64d81ec2cfe59ad9b345a2f062e97c51c76f",
+    "mpc.py": "96bd8b34c237b7c829f04004ae04f65d15ecb9d09bcdb085bc575e0cfd5045ab",
+    "physics.py": "7bfba74d439e546fb1de7cc5af8db5e67c86d57dab46c7974400df804f7aa3e8",
+    "prepare.py": "3d1d3489e532abf1fc15c5ee23f597742010d5d715d4478201b4a84f5b6e15ab",
+    "replay.py": "9654b6092dee072fcdaa74fd80ffb66e9167efb09e819508c5a67a073bee3c2d",
+    "run_pv_bess.py": "a3210e49e82d10a3008cbc2274968c34122683ba901f5044087b8ef1820f326f"
+  }
+}

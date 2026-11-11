@@ -14,10 +14,11 @@ The 60-minute visual-retained versus visual-withheld matched control reduced RMS
 
 **The scripts in [code/](code/) and [notebooks/](notebooks/) are the original pre-revision seven-month research implementation.** They have *not* been validated as reproducing the corrected 7,955-sample cohort, the new 81-fit record, June/July frozen evaluation, or the two 105-path PV–BESS results. Do **not** present their old 70/15/15 split, nearest-time matching, original variants, or their output as the final reported methods. These files are retained for provenance, not removed or silently rewritten. Their original history remains in Git.
 
-The corrected execution components and frozen evidence archives reside in the project Drive under `E-SPIKE-X/revisions/`; the small GitHub code tree **does not yet constitute an independently complete rerun package**. Consult [REPRODUCIBILITY](docs/REPRODUCIBILITY.md), [release manifest](docs/RELEASE_MANIFEST.md), and [legacy code notice](docs/LEGACY_CODE_NOTICE.md) before using any commands. No new “one-click reproduction” command is claimed.
+Selected corrected **execution source packages** from v0.6, v0.7, v0.8.1, v0.11.1 and the v0.13 adapter are now preserved under [reproducibility/](reproducibility/). Full frozen evidence archives, model weights and datasets remain on Drive, so this GitHub snapshot **is not yet a complete stand-alone rerun package**. Consult [REPRODUCIBILITY](docs/REPRODUCIBILITY.md), [release manifest](docs/RELEASE_MANIFEST.md), and [legacy code notice](docs/LEGACY_CODE_NOTICE.md) before using any commands. No new “one-click reproduction” command is claimed.
 
 ## Project map
 
+- [reproducibility/](reproducibility/) — mirrored revised execution sources, provenance, and dependency notes (no large datasets or weights).
 - [submission/v15/](submission/v15/) — original modular Elsevier LaTeX source, bibliography, figures, supplementary tables, source history.
 - [docs/POST_REVIEW_DEVELOPMENT_REPORT.md](docs/POST_REVIEW_DEVELOPMENT_REPORT.md) — 15-stage response to the Applied Soft Computing review concerns.
 - [docs/RELEASE_STATUS.md](docs/RELEASE_STATUS.md) — authority hierarchy, what is and is not in GitHub.
