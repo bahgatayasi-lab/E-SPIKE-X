@@ -1,0 +1,26 @@
+% Refinement: the gate multiplies the residual; it does not feed its head.
+\renewcommand{\FigArchitecture}{%
+\begin{figure}[tbp]\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[ebox,text width=2.1cm] (num) at (0,0) {GHI history\\+ cloud products};
+\node[ebox,text width=2.1cm] (ne) at (3,0) {Numerical MLP\\$f_t^{\rm num}$};
+\node[ebox,text width=2.1cm] (base) at (6,0) {Reference\\$\widetilde b_{t,h}$};
+\node[ebox,text width=2.1cm] (sum) at (9,0) {Add correction\\then inverse scale};
+\node[ebox,text width=2.1cm] (img) at (0,-2.3) {Ten ASI frames\\$64\times64$};
+\node[ebox,text width=2.1cm] (event) at (3,-2.3) {Nine signed\\difference maps};
+\node[ebox,text width=2.1cm] (visual) at (6,-2.3) {CNN/SNN + GRU\\$f_t^{\rm img}$};
+\node[ebox,text width=2.1cm] (res) at (9,-2.3) {Residual head\\$\widetilde\Delta_{t,h}$};
+\node[circle,draw,inner sep=2pt,font=\large] (prod) at (9,-1.13) {$\times$};
+\node[ebox,text width=3cm] (gate) at (6,-4.4) {Gate $\alpha_t$ from both embeddings + proxies};
+\draw[earrow](num)--(ne);\draw[earrow](ne)--(base);\draw[earrow](base)--(sum);
+\draw[earrow](img)--(event);\draw[earrow](event)--(visual);\draw[earrow](visual)--(res);
+\draw[earrow](ne.south)--++(0,-.4)-|(res.north west);
+\draw[earrow](ne.south)--++(0,-3.5)-|(gate.west);
+\draw[earrow](visual)--(gate);
+\draw[earrow](gate.east)--(10.65,-4.4)--(10.65,-1.13)--node[above,font=\small]{$\alpha_t$}(prod.east);
+\draw[earrow](res)--(prod);\draw[earrow](prod)--(sum);
+\node[align=center,font=\footnotesize,text width=11.7cm] at (4.7,-5.55) {Controls: direct fusion; $\alpha_t=1$; CNN versus SNN; RGB versus differences/events; joint versus frozen reference; visual information retained versus withheld.};
+\end{tikzpicture}}
+\caption{Conditional residual architecture and controlled alternatives. Both embeddings enter the residual head and gate; an active residual is not by itself proof of direct-image value. Equation~\eqref{eq:residual} defines the standardized sum and physical-unit correction. The visual encoder always runs; the gate does not implement conditional hardware execution.}\label{fig:architecture}
+\end{figure}}

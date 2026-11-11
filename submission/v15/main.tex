@@ -1,6 +1,5 @@
 % E-SPIKE-X submission source v0.15. Compile with pdfLaTeX + BibTeX.
 % Scientific results are frozen; this is an editorial/typesetting release.
-% Build and visual QA status are recorded separately in README.md.
 \documentclass[preprint,11pt]{elsarticle}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -29,6 +28,7 @@
 \renewcommand{\arraystretch}{1.16}
 \input{tables.tex}
 \input{figures.tex}
+\input{diagram_architecture.tex}
 \begin{document}
 \begin{frontmatter}
 \title{\titletext}
@@ -46,6 +46,7 @@ Solar irradiance forecasting \sep All-sky imagery \sep Spiking neural networks \
 \end{frontmatter}
 \ifdefined\NoLineNumbers\else\linenumbers\fi
 \input{paper_content.tex}
+\FloatBarrier
 \input{declarations.tex}
 \bibliographystyle{elsarticle-num}
 \bibliography{references}

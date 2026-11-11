@@ -1,0 +1,19 @@
+Author-facing cover-letter draft. Select the journal and reconfirm its declarations before submission; this is not a letter sent to an editor.
+
+Dear Editor,
+
+Please consider our research article, "Conditional residual fusion of sky images for multi-horizon solar irradiance forecasting: Visual contribution, temporal transfer and PV-battery trade-offs."
+
+The study addresses a practical and methodological question: when does direct visual information improve solar irradiance forecasts beyond numerical histories, and when does that improvement translate into useful photovoltaic-battery operation? The evidence combines an audited common-cohort comparison, matched component and information controls, two documented adaptations of published multimodal methods, frozen evaluation on two previously unused same-site months, and fixed-controller chronological operational simulations.
+
+The contribution is not an unsupported claim that spiking networks dominate conventional alternatives. Instead, the experiments identify a regularization-related suppression failure mode, establish a bounded visual-information benefit that recurs at one hour in both later months, and show why irradiance accuracy and storage/ramp outcomes must be assessed separately. The negative component findings, strong conventional baselines, under-coverage of intervals and reactive-control context are all retained.
+
+The manuscript includes reproducible specifications, provenance identifiers, numerical audit boundaries and supplementary implementation details. The operational plant is explicitly hypothetical; no field validation, instrument-uncertainty certification or measured neuromorphic-energy saving is asserted. Confidential access to the research code and retained evidence can be arranged through the corresponding author in accordance with the journal's review procedure.
+
+The scientific content has been reviewed jointly by the authors. Before sending this letter, the authors will confirm the journal name, its scope-specific rationale, exclusivity/originality declarations, article type, funding details and required submission forms.
+
+Sincerely,
+Bahgat Ayasi
+Corresponding author, on behalf of the authors
+Department of Computer System Engineering, Arab American University
+bahgat.ayasi@aaup.edu
