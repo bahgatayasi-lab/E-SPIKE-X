@@ -1,4 +1,4 @@
-% Refinement: the gate multiplies the residual; it does not feed its head.
+% Final architecture: the gate multiplies the residual, not its input head.
 \renewcommand{\FigArchitecture}{%
 \begin{figure}[tbp]\centering
 \resizebox{\linewidth}{!}{%
@@ -22,5 +22,21 @@
 \draw[earrow](res)--(prod);\draw[earrow](prod)--(sum);
 \node[align=center,font=\footnotesize,text width=11.7cm] at (4.7,-5.55) {Controls: direct fusion; $\alpha_t=1$; CNN versus SNN; RGB versus differences/events; joint versus frozen reference; visual information retained versus withheld.};
 \end{tikzpicture}}
-\caption{Conditional residual architecture and controlled alternatives. Both embeddings enter the residual head and gate; an active residual is not by itself proof of direct-image value. Equation~\eqref{eq:residual} defines the standardized sum and physical-unit correction. The visual encoder always runs; the gate does not implement conditional hardware execution.}\label{fig:architecture}
+\caption{Conditional residual architecture and controlled alternatives. Both embeddings enter the residual head and gate; an active residual is not by itself proof of direct-image value. Equation~\eqref{eq:residual} defines the standardized sum and physical-unit correction. The visual encoder always runs; the gate does not implement conditional hardware execution. Schematic LaTeX code was prepared with ChatGPT (OpenAI; GPT-6 Astra Pro, November 2026) assistance from the documented architecture, not from generated empirical images.}\label{fig:architecture}
 \end{figure}}
+
+% Disclose AI-assisted deterministic visualization in explanatory captions and Methods.
+% This changes no coordinates, reported results or computational model.
+\usepackage{etoolbox}
+\patchcmd{\FigTimeline}
+ {The schematic is not a proportional time axis.}
+ {The schematic is not a proportional time axis. TikZ code was prepared with ChatGPT (OpenAI; GPT-6 Astra Pro, November 2026) assistance from the retained protocol and counts.}
+ {}{\PackageError{espikex}{Timeline disclosure patch failed}{Inspect figures.tex before compiling.}}
+\patchcmd{\FigControl}
+ {Continuous storage state and terminal-energy accounting prevent artificial gains from resetting or ignoring battery depletion.}
+ {Continuous storage state and terminal-energy accounting prevent artificial gains from resetting or ignoring battery depletion. TikZ code was prepared with ChatGPT (OpenAI; GPT-6 Astra Pro, November 2026) assistance from the retained controller implementation.}
+ {}{\PackageError{espikex}{Control disclosure patch failed}{Inspect figures.tex before compiling.}}
+\pretocmd{\FigArchitecture}{%
+\par\noindent\textit{Computational and visualization assistance.}
+ChatGPT (OpenAI) assisted research-code development, experiment planning, and analysis/report preparation during revision; the exact model release was not consistently recorded for the earlier assistance. Retained executable scripts, environment records, source identities and outputs define the computational evidence, and the authors reviewed the analyses and conclusions. In this editorial release, ChatGPT (OpenAI; model identifier GPT-6 Astra Pro, November 2026) assisted preparation of LaTeX, TikZ and PGFPlots code. Numerical plots use the retained table values and interval endpoints as explicit coordinates; they do not generate, alter or refit observations. Explanatory diagrams derive from the documented protocol and implementation, and their captions identify this assistance. The full visualization code is supplied for reproduction and author inspection.\par}
+{}{\PackageError{espikex}{Methods disclosure insertion failed}{Inspect diagram_architecture.tex.}}
