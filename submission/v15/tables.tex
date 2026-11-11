@@ -1,0 +1,198 @@
+% Editable tables. Values are transcribed from approved v0.14, not recomputed fits.
+% Mean metrics are averages across three seeds, never ensemble-forecast errors.
+\newcommand{\TableCohort}{%
+\begin{table}[tbp]\centering\small
+\caption{Chronological evaluation cohorts. All model comparisons within a partition use the same eligible issues. The operational timelines are separate, complete minute replays.}\label{tab:cohort}
+\begin{tabularx}{\linewidth}{@{}lYrY@{}}\toprule
+Partition & Period & Issues & Use \\\midrule
+Training & Aug., Sep., Nov. 2025; Jan.--Feb. 2026 & 5,720 & Weight and scaler fitting \\
+Validation & 1--14 Apr. 2026 & 613 & Stopping, selection, diagnostics \\
+Calibration & 15--28 Apr. 2026 & 651 & Interval expansion only \\
+Retrospective test & 29 Apr.--23 May 2026 & 971 & Previously inspected test; 20 observed days \\
+Temporal primary & June 2026 & 1,568 & Frozen models; 30 observed days \\
+Temporal replication & July 2026 & 1,566 & Same frozen policy; 31 observed days \\\bottomrule
+\end{tabularx}
+\end{table}}
+
+\newcommand{\TableRetrospective}{%
+\begin{table}[tbp]\centering\small
+\caption{Retrospective test RMSE (\wm{}) on 971 common issues. Neural entries are means over three seeds. Bold denotes the smallest displayed mean per horizon, not a significance claim.}\label{tab:retro}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+Model & 10 min & 20 min & 30 min & 60 min \\\midrule
+Persistence &156.00&193.01&213.37&266.95\\
+Smart persistence &153.64&186.11&200.92&230.88\\
+Ridge, GHI + cloud &146.53&178.51&200.21&252.90\\
+Boosted trees, GHI + cloud &158.66&181.19&199.86&228.95\\
+Numerical MLP, GHI &146.26&174.63&191.15&222.69\\
+Numerical MLP, GHI + cloud &148.11&177.06&192.60&219.42\\
+CNN direct, events &145.06&170.79&186.08&206.89\\
+CNN gated, events &142.29&166.72&182.76&205.33\\
+SNN direct, events &146.82&170.43&186.26&215.11\\
+SNN gated, events &144.81&171.14&188.76&215.88\\
+SNN ungated, events &144.26&168.10&184.15&210.78\\
+SNN frozen gated, events &148.04&177.01&192.54&219.25\\
+CNN direct, RGB &140.71&165.27&\textbf{178.44}&193.96\\
+SNN direct, RGB &147.77&169.10&182.44&197.40\\
+TMMF-adapted &146.99&168.12&183.94&209.50\\
+WA-CNN-adapted &\textbf{136.34}&\textbf{161.91}&178.70&\textbf{193.75}\\\bottomrule
+\end{tabularx}
+\end{table}}
+
+\newcommand{\TableJune}{%
+\begin{table}[tbp]\centering\small
+\caption{Frozen June 2026 RMSE (\wm{}) on 1,568 common issues. P50 denotes a median forecast from a quantile model. Means are seed-specific, not ensembles.}\label{tab:june}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+Forecaster &10 min&20 min&30 min&60 min\\\midrule
+Smart persistence &155.30&178.71&194.24&210.55\\
+Numerical GHI + cloud &142.83&162.31&175.71&201.71\\
+CNN direct RGB &139.32&158.42&170.20&187.10\\
+WA-CNN-adapted &141.06&160.74&172.38&184.34\\
+TMMF-adapted &\textbf{137.12}&\textbf{152.60}&\textbf{164.05}&\textbf{179.10}\\
+Joint gated SNN &143.14&164.18&181.77&216.15\\
+Frozen SNN, no penalty (P50) &142.90&163.02&175.71&192.58\\
+Visual-withheld control (P50) &143.71&164.81&179.48&202.83\\\bottomrule
+\end{tabularx}
+\end{table}}
+
+\newcommand{\TableJuly}{%
+\begin{table}[tbp]\centering\small
+\caption{Frozen July 2026 RMSE (\wm{}) on 1,566 common issues. Bold denotes the smallest displayed mean; the predeclared contrasts, not ranks, determine the reported interval comparisons.}\label{tab:july}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+Forecaster &10 min&20 min&30 min&60 min\\\midrule
+Smart persistence &163.33&185.77&190.77&216.19\\
+Numerical GHI + cloud &143.40&162.42&173.25&198.25\\
+CNN direct RGB &138.94&156.71&\textbf{165.00}&186.94\\
+WA-CNN-adapted &\textbf{138.74}&\textbf{155.02}&165.36&\textbf{183.49}\\
+TMMF-adapted &139.26&156.60&169.33&189.19\\
+Joint gated SNN &144.20&161.99&172.05&200.62\\
+Frozen SNN, no penalty (P50) &145.46&164.99&174.80&194.57\\
+Visual-withheld control (P50) &145.84&165.38&176.62&201.55\\\bottomrule
+\end{tabularx}
+\end{table}}
+
+\newcommand{\TableContrasts}{%
+\begin{table}[tbp]\centering\small
+\caption{Predeclared one-hour RMSE differences (first minus second) and multiplicity-expanded percentile intervals (\wm{}). Adjustment covers 16 pair--horizon contrasts within each month. Negative values favor the first method.}\label{tab:contrasts}
+\begin{tabularx}{\linewidth}{@{}Ycc@{}}\toprule
+Pair &June difference [interval]&July difference [interval]\\\midrule
+Joint SNN -- numerical &\shortstack{$+14.44$\\$[1.20,28.96]$}&\shortstack{$+2.36$\\$[-10.61,14.20]$}\\
+CNN--RGB -- numerical &\shortstack{$-14.61$\\$[-26.89,-0.56]$}&\shortstack{$-11.31$\\$[-20.32,-0.90]$}\\
+WA-CNN -- numerical &\shortstack{$-17.37$\\$[-27.59,-7.09]$}&\shortstack{$-14.77$\\$[-25.26,-5.49]$}\\
+Visual retained -- withheld &\shortstack{$-10.25$\\$[-16.83,-3.58]$}&\shortstack{$-6.97$\\$[-13.65,-1.53]$}\\\bottomrule
+\end{tabularx}
+\end{table}}
+
+\newcommand{\TableCoverage}{%
+\begin{table}[tbp]\centering\small
+\caption{One-hour empirical coverage (\%) of nominal 80\% intervals in the frozen temporal evaluation. April-derived interval expansions are unchanged; means are over three seeds.}\label{tab:coverage}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+Quantile model &June&July\\\midrule
+Numerical GHI + cloud &75.15&78.05\\
+SNN direct &67.75&75.86\\
+SNN joint gated &72.19&77.69\\
+Frozen SNN, no penalty &76.13&81.10\\\bottomrule
+\end{tabularx}
+\end{table}}
+
+\newcommand{\TableMonthlyOperation}{%
+\begin{table}[tbp]\centering\small
+\caption{Primary 500~kWh/500~kW battery, 10~kW/min ramp limit: whole-month co-primary endpoints (\%). July inherits June's state. Learned-method values average three seed-specific operation metrics.}\label{tab:monthlyoperation}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+Forecast/policy &\shortstack{June\\ramp}&\shortstack{June\\curtail.}&\shortstack{July\\ramp}&\shortstack{July\\curtail.}\\\midrule
+Numerical GHI + cloud &0.5779&0.6312&0.4301&0.3480\\
+CNN direct RGB &0.5270&0.5284&0.4047&0.3467\\
+WA-CNN-adapted &0.5370&0.4883&0.4458&0.3624\\
+TMMF-adapted &0.5509&0.5181&0.4704&0.3532\\
+Joint gated SNN &0.5587&0.7359&0.4757&0.3761\\
+Frozen SNN, no penalty (P50) &0.6312&0.6670&0.5055&0.3246\\
+Persistence + same MPC &0.6875&0.7274&0.6407&0.3815\\\midrule
+Reactive BESS$^{*}$ &0.3611&0.4136&0.5063&0.0977\\
+Unbuffered PV$^{*}$ &15.9379&0.0000&10.6564&0.0000\\\bottomrule
+\end{tabularx}
+\par\smallskip\footnotesize $^{*}$Different control policy; contextual reference, not a same-MPC forecast attribution comparison.
+\end{table}}
+
+\newcommand{\TableCombinedOperation}{%
+\begin{table}[tbp]\centering\small
+\caption{Primary continuous 61-day totals and final SOC. Terminal-adjusted export is an AC-equivalent bookkeeping sensitivity, not simulated restoration.}\label{tab:combinedoperation}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+Forecast/policy &\shortstack{Throughput\\(MWh)}&\shortstack{Adjusted export\\(MWh)}&\shortstack{Final SOC\\(\%)}\\\midrule
+Numerical GHI + cloud &57.712&391.050&44.12\\
+CNN direct RGB &58.238&391.232&42.14\\
+WA-CNN-adapted &57.752&391.309&46.71\\
+TMMF-adapted &57.439&391.283&45.70\\
+Joint gated SNN &59.091&390.712&45.92\\
+Frozen SNN, no penalty (P50) &56.125&391.107&44.13\\
+Persistence + same MPC &56.828&390.839&49.21\\\midrule
+Reactive BESS$^{*}$ &34.980&393.169&33.60\\\bottomrule
+\end{tabularx}
+\end{table}}
+
+% Supplementary tables use their own table counter in supplement.tex.
+\newcommand{\SuppCalibration}{%
+\begin{table}[htbp]\centering\small
+\caption{Retrospective test mean coverage (\%) before/after April expansion-only calibration; nominal coverage is 80\%.}\label{tab:s_cal}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+Quantile model&10 min&20 min&30 min&60 min\\\midrule
+Numerical&78.27/78.92&77.07/77.34&75.11/75.28&70.31/72.19\\
+SNN direct&79.16/80.50&75.97/79.68&74.56/80.33&70.48/75.28\\
+SNN gated&79.68/79.68&76.83/78.20&73.02/75.18&71.71/73.36\\
+SNN frozen gated&78.27/78.92&77.07/77.34&75.11/75.28&70.31/72.19\\\bottomrule
+\end{tabularx}
+\end{table}}
+
+\newcommand{\SuppSensitivity}{%
+\begin{table}[htbp]\centering\small
+\caption{Validation RMSE change (\wm{}) after zeroing/reversal of constructed visual inputs; positive denotes deterioration. Means across three seeds; 613 common issues.}\label{tab:s_sens}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+Model&10 min&20 min&30 min&60 min\\\midrule
+CNN direct RGB&52.61/15.10&68.36/20.87&93.91/13.10&114.51/11.46\\
+CNN gated events&6.54/0.27&15.83/$-0.32$&21.53/$-0.45$&42.80/0.47\\
+SNN gated events&6.03/1.00&14.57/2.10&19.42/2.33&41.38/1.97\\
+Frozen quantile P50&$<10^{-6}$&$<10^{-6}$&$<10^{-6}$&$<10^{-6}$\\\bottomrule
+\end{tabularx}
+\par\smallskip\footnotesize The final row is below $10^{-6}$ for each intervention separately. Zero RGB and zero events are physically different artificial interventions.
+\end{table}}
+
+\newcommand{\SuppInformation}{%
+\begin{table}[htbp]\centering\small
+\caption{Same-architecture validation information control, without gate penalty: P50 RMSE (\wm{}). The difference uses unrounded seed-specific values, so subtraction of displayed numbers may differ by 0.01.}\label{tab:s_info}
+\begin{tabular}{@{}rrrr@{}}\toprule
+Horizon (min)&Visual withheld&Visual retained&Difference\\\midrule
+10&133.04&132.24&$-0.80$\\
+20&152.93&151.58&$-1.34$\\
+30&164.78&162.18&$-2.61$\\
+60&202.62&190.17&$-12.44$\\\bottomrule
+\end{tabular}
+\end{table}}
+
+\newcommand{\SuppOldOperation}{%
+\begin{table}[htbp]\centering\small
+\caption{Primary 25-day retrospective operation, 29 April--23 May 2026. Means over three seed-specific paths for learned methods.}\label{tab:s_oldop}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+Forecast&\shortstack{Ramp\\(\%)}&\shortstack{Curtail.\\(\%)}&\shortstack{Throughput\\(MWh)}&\shortstack{Adjusted export\\(MWh)}\\\midrule
+Numerical GHI + cloud&0.4056&0.6944&24.651&131.140\\
+CNN direct RGB&0.3945&0.6618&23.948&131.221\\
+WA-CNN-adapted&0.3352&0.7224&23.778&131.149\\
+TMMF-adapted&0.4009&0.6238&24.307&131.253\\
+Joint gated SNN&0.3917&0.7283&24.500&131.103\\
+Frozen SNN, no penalty (P50)&0.4704&0.7758&24.260&131.052\\
+Persistence + same MPC&0.6139&0.6088&24.462&131.261\\\midrule
+Reactive BESS$^{*}$&0.3222&0.3557&14.177&132.137\\
+Unbuffered PV$^{*}$&16.6477&0.0000&0.000&133.365\\\bottomrule
+\end{tabularx}
+\par\smallskip\footnotesize $^{*}$Contextual policies. All forecasts are converted through the same hypothetical PV model, not measured electrical production.
+\end{table}}
+
+\newcommand{\SuppOldScenarios}{%
+\begin{table}[htbp]\centering\small
+\caption{Original 25-day sensitivity cases: ramp violations/curtailment (\%) on whole paths. The power limit remains 500~kW. Full scenario and seed outputs are retained in the computational archive.}\label{tab:s_oldscenario}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+Capacity/ramp limit&Numerical&Joint SNN&No-penalty SNN&WA-CNN\\\midrule
+500 kWh / 10 kW/min&0.406/0.694&0.392/0.728&0.470/0.776&0.335/0.722\\
+250 kWh / 10 kW/min&0.700/1.968&0.721/1.915&0.731/1.865&0.629/1.886\\
+1,000 kWh / 10 kW/min&0.435/0.368&0.401/0.350&0.441/0.481&0.387/0.341\\
+500 kWh / 5 kW/min&0.667/2.224&0.637/2.106&0.763/2.307&0.633/2.306\\
+500 kWh / 20 kW/min&0.217/0.202&0.251/0.229&0.255/0.222&0.247/0.218\\\bottomrule
+\end{tabularx}
+\end{table}}
