@@ -1,0 +1,159 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,longtable}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{placeins}
+\newcommand{\wm}{\ensuremath{\mathrm{W\,m^{-2}}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\emergencystretch}{2em}
+\input{tables.tex}
+\title{Supplementary material\\\large Conditional residual fusion of sky images for multi-horizon solar irradiance forecasting: Visual contribution, temporal transfer and PV--battery trade-offs}
+\author{}
+\date{}
+\begin{document}\maketitle
+\noindent\textbf{Scope.} This file accompanies the corrected common-cohort study and its frozen temporal and operational extensions. It replaces, rather than merges, the numerical supplements associated with the earlier ASOC/Measurement submissions. Statistics refer to the stated cohort, fit and period. No additional fitting, sample selection or controller tuning is introduced in this typesetting release. Unless noted otherwise, means summarize three seed-specific metrics, not an ensemble prediction. Source-level configurations and complete per-seed/per-scenario machine-readable exports remain part of the computational record.
+
+\section{Architecture, information sets and training}
+\begin{table}[htbp]\centering\small
+\caption{Corrected common-cohort implementation and training specification. Historical LayerNorm-input parameter counts are not reused for the revised standardized-input models.}\label{tab:s_arch}
+\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+Component&Specification\\\midrule
+Forecast targets&Exact GHI at $t+10,t+20,t+30,t+60$ minutes.\\
+Numerical inputs&GHI lags 0/10/20/30/60 minutes, optionally BRBG total and CDOC total/thick/thin cloud products.\\
+Numerical encoder&Training-fitted feature-wise standardization; 128-unit ReLU layer, dropout 0.1, 128-unit ReLU layer and output head.\\
+Visual history&Ten raw frames at ten-minute intervals; nine event/difference maps or nine endpoint RGB frames, resized to $64\times64$.\\
+Event representation&Two binary channels at threshold 0.08, for positive/negative normalized grayscale differences; software-derived, not asynchronous sensor events.\\
+Visual learned dimensions&Two $3\times3$ convolutions, 16 and 32 channels, with pooling; $8192\rightarrow128$ projection; GRU input/hidden dimension 128 and final projection.\\
+SNN temporal policy&Leaky integrate-and-fire units; four micro-steps per input frame; states reset at each window and retained within the window.\\
+Fusion&Direct concatenation, gated residual, ungated residual, or frozen-reference residual. Residual head receives both embeddings.\\
+Gate inputs&Both embeddings; motion-aware form additionally receives pre-issue variability and image activity proxies.\\
+Output heads&Four point horizons or $4\times3$ quantile outputs; quantiles 0.1/0.5/0.9, explicitly sorted.\\
+Optimizer&AdamW, learning rate 0.001, weight decay 0.0001, batch size 128.\\
+Stopping&At most 80 epochs, validation-based patience 10, minimum improvement 0.0001; validation-loss scheduler.\\
+Loss&Point Smooth-L1 or quantile pinball in standardized target units; training-fitted variability weighting where declared.\\
+Auxiliary and gate weights&Joint-residual auxiliary weight 0.2; zero for frozen reference. Gate penalty 0.1 by default, zero in paired no-penalty controls.\\
+Seeds and storage&Seeds 0/1/2; best/last checkpoints with preprocessing, training state and provenance.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+The original 57-fit matrix consists of eight core settings, seven ablation settings and four quantile settings, each evaluated at three seeds. Six frozen-reference quantile fits with different gate penalties and twelve external-adapter candidates add 18 fits. The final retained/withheld matched experiment adds six fits, for 81 neural fits in the revised experimental record. Early-stage numerical debugging runs and superseded original manuscript runs are not pooled into this count.
+
+The 48-checkpoint temporal panel contains 16 settings: numerical point GHI-only and GHI-plus-cloud; CNN direct events, direct RGB and gated events; SNN direct events, gated events and ungated events; numerical, direct-SNN and joint-gated-SNN quantile models; selected WA-CNN and TMMF adapters; frozen quantile SNN at gate penalties 0.1 and zero; and the same-architecture visual-withheld zero-penalty control. Three seeds per setting are retained. Repeated retained fits are not interpreted as six independent seeds.
+
+The revised input normalization is training-fitted feature standardization, not the original per-sample input LayerNorm. Layer normalization used internally in a head, where present in a saved architecture, should not be confused with normalizing the input history across its features. The frozen numerical branch remains in evaluation mode during residual training. Exact checkpoint-specific implementation details and source fingerprints are retained with the saved runs; the older supplement's parameter counts do not certify those revised binaries.
+\FloatBarrier
+
+\section{Published-method adaptations and selection}
+\begin{table}[htbp]\centering\small
+\caption{Source-to-implementation positioning of the two external comparators. These are research adaptations, not exact reproductions of the original scores.}\label{tab:s_adapt}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+Aspect&WA-CNN-adapted&TMMF-adapted\\\midrule
+Source&Jonathan et al., I\&CPS Asia 2024; DOI 10.1109/ICPSASIA61913.2024.10761166.&Liu et al., Applied Energy 342 (2023) 121160; DOI 10.1016/j.apenergy.2023.121160.\\
+Retained design&Latest-frame CNN, five convolutional blocks, channel attention, numerical feature extraction and fusion.&Sparse-history encoding, optical-flow patch attention, cross-modal fusion and a multi-horizon decoder.\\
+Common evaluation&Same eligible issues, target times, three seeds and four forecast horizons as the corrected cohort.&Same eligible issues, target times, three seeds and four forecast horizons as the corrected cohort.\\
+Disclosed adaptations&Reduced image resolution; available GHI/cloud numerical features rather than all original meteorological inputs; common multi-horizon task and training policy.&Reduced image resolution; matched available measured inputs and target horizons; independently coded architecture and common training policy.\\
+Additional information&The direct frame is RGB; not the event tensor used by the SNN.&Deterministic clear-sky histories are included; input information is therefore not identical to every other model.\\
+Learning-rate candidates&0.001 and 0.0003.&0.001 and 0.0003.\\
+Selection&0.0003, by mean validation RMSE over all seeds/horizons.&0.001, by the same validation rule.\\
+Limits&No claim of parameter matching to E-SPIKE-X, author-code replication or exhaustive SOTA coverage.&No claim of parameter matching to E-SPIKE-X, author-code replication or exhaustive SOTA coverage.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+All candidate runs remain in the development record. The six unselected adapter fits have validation evidence, not final test scoring. No June/July outcome changes the selected learning rates. A favorable or unfavorable adapted result neither reproduces nor refutes the full original published method under its native data and objective.
+\FloatBarrier
+
+\section{Additional forecasting and diagnostic results}
+\SuppCalibration
+\SuppSensitivity
+\SuppInformation
+
+In the original frozen-reference quantile setting, all test gates are below $10^{-4}$. The subsequent matched penalty experiment changes test P50 RMSE from $(145.76,177.09,193.26,222.10)$ to $(145.07,175.16,189.30,212.71)$~\wm{} when the penalty changes from 0.1 to zero. Mean calibrated coverage changes from $(78.92,77.34,75.28,72.19)$\% to $(77.31,76.31,76.00,74.53)$\%. Pointwise coverage-difference intervals include zero. The more active correction is not automatically better calibrated.
+
+For the validation-only matched information control, the 60-minute difference is $-12.44$~\wm{} with pointwise interval $[-24.92,-2.70]$ and four-horizon-expanded interval $[-28.80,-0.69]$. Raw interval coverage is 69.55\% when direct visual information is withheld and 64.71\% when retained; widths are 325.10 and 290.63~\wm{}, respectively. Mean pinball losses are 43.07 and 40.58, but the pointwise loss-difference interval includes zero. These are not recalibrated test results.
+
+The second intervention campaign evaluates both frozen penalty settings at three seeds under five conditions, giving 30 evaluation conditions, not 30 training runs. In the zero-penalty condition, mean RMSE changes for visual zeroing are $(1.43,2.46,2.68,9.18)$~\wm{}; keeping the original activity proxy while zeroing gives the same displayed changes. Reversal gives $(0.26,0.56,0.57,0.91)$, and replacement by another visual window with the original proxy retained gives $(2.16,4.22,6.69,15.41)$. These interventions preserve numerical inputs but can create nonphysical cross-modal combinations. They support sensitivity, not complete causal or physical-motion identification.
+
+The retrospective high-prior-variability subset contains 343 test issues using the training threshold 58.9873~\wm{}. Gated SNN improves the numerical reference by 2.57--3.54\%, but its ungated control remains stronger in this subset. The exploratory endpoint-change thresholds $(152.76,209.38,238.28,300.10)$~\wm{} are training-derived. A future endpoint event is distinct from a within-window maximum ramp or an electrical ramp-rate constraint.
+
+The complete temporal forecast record has 100 prediction files (96 fitted model--month evaluations and four training-free references), 30 calibrated-interval files, and per-seed RMSE, MAE, bias, pinball, coverage and width exports. Main-text temporal tables emphasize the declared comparisons; they do not replace those full outputs. Later confidence intervals use paired day resampling with all fitted seeds retained and no best-seed selection.
+\FloatBarrier
+
+\section{Original operational replay and sensitivity}
+\SuppOldOperation
+\SuppOldScenarios
+
+The original replay spans every minute from 29 April to 23 May 2026: 36,000 records, 35,999 ramp transitions, and 133.365~MWh modeled available PV energy. Numerical MPC's final mean SOC is 44.64\%; reactive BESS finishes at 20.38\%. Terminal adjustment prevents ignoring this difference, but is not a simulated restoration action. The reactive method remains favorable in several whole-path metrics after adjustment, while changing the control policy and therefore not isolating forecast quality.
+
+Supported-period primary ramp-violation rates are 0.5355\% for numerical, 0.5287\% for CNN--RGB, 0.4188\% for WA-CNN, 0.5012\% for TMMF, 0.5767\% for joint SNN, 0.7552\% for no-penalty SNN, 1.2152\% for persistence and 0.6900\% for reactive BESS. Contextual and persistence policies use the same reporting mask even though they do not consume a learned forecast. Supported-period exports can exceed PV energy within that subset because the battery transfers energy across the subset boundary; terminal adjustments are meaningful for complete paths, not arbitrary masks.
+\FloatBarrier
+
+\section{Implemented plant and MPC equations}\label{sec:s_mpc}
+\subsection{PV conversion and interpolation}
+Let $P_0=1000$~kW be the AC rating and $P_{{\rm dc},0}=P_0/0.96$ the inverter DC input rating. For nonnegative GHI, the manuscript's DC model yields $P_{\rm dc}$. With $z=P_{\rm dc}/P_{{\rm dc},0}$,
+\begin{align}
+\eta_{\rm inv}(z)&=\frac{0.96}{0.9637}\left(-0.0162z-\frac{0.0059}{z}+0.9858\right),\quad z>0,\\
+P_{\rm ac}&=\min\{P_0,\max(0,\eta_{\rm inv}P_{\rm dc})\},\qquad P_{\rm ac}(P_{\rm dc}=0)=0.
+\end{align}
+The four forecast nodes are supplemented by current measured GHI at lead zero. Linear interpolation at leads $0.5,1.5,\ldots,59.5$ minutes produces a minute-midpoint planning series. PV conversion precedes averaging into six ten-minute blocks. No future measured irradiance enters this planning calculation.
+
+\subsection{Optimization variables and constraints}
+For blocks $j=1,\ldots,6$, power variables are normalized by $P_0$ and stored energy by $P_0$ in kWh/kW. Let $p_j$ be forecast block-average PV; $g_j$ the grid endpoint; $c_j,d_j,u_j,s_j$ planned charge, discharge, curtailment and tracking shortfall; $e_j$ end-block energy; $a_j,b_j$ up/down ramp slacks; and $z_j\in\{0,1\}$ the charging selector. The initial $g_0,e_0$ are the actual previous export and current battery energy, not freely optimized. Set $\delta=10/60$~h and $\bar g_j=(g_{j-1}+g_j)/2$. The implemented constraints are
+\begin{align}
+\bar g_j-s_j &=p_j+d_j-c_j-u_j,\\
+e_j&=e_{j-1}+\delta\eta_c c_j-\delta d_j/\eta_d,\\
+0\le c_j&\le P_b z_j,\qquad 0\le d_j\le P_b(1-z_j),\\
+c_j+u_j&\le p_j,\qquad 0\le s_j\le\bar g_j,\\
+0\le g_j&\le1,\qquad e_{\min}\le e_j\le e_{\max},\\
+g_j-g_{j-1}&\le R+a_j,\qquad g_{j-1}-g_j\le R+b_j,
+\end{align}
+with $u_j,a_j,b_j\ge0$, normalized power limit $P_b=500/P_0$, and $R=10r/P_0$ for scenario minute-ramp limit $r$ in kW/min. Introduce $v\ge0$ with $v\ge e_6-e_{\rm ref}$ and $v\ge e_{\rm ref}-e_6$, where $e_{\rm ref}$ represents 50\% nominal SOC. The minimized objective is
+\begin{equation}
+1000\sum_j(a_j+b_j)+1000\delta\sum_j s_j+\delta\sum_j u_j
++0.01\delta\sum_j(c_j+d_j)+0.25v.
+\end{equation}
+The same weights apply in every forecast/scenario comparison. They express an engineering preference, not a currency-based objective. Ramp and shortfall constraints are soft to preserve feasibility under abrupt drops and depleted storage.
+
+Only the first target segment is applied. Its minute-$m$ target, $m=0,\ldots,9$, is
+\begin{equation}
+T_m=P_0\left[g_0+(g_1-g_0)\frac{m+0.5}{10}\right].
+\end{equation}
+The midpoint convention is consistent with the mean-of-endpoint block target. Planning repeats after ten actual measured-minute updates.
+
+\subsection{Realized feedback and contextual policies}
+At each actual minute, if modeled PV $P$ exceeds target $T$, charging is the minimum of $P-T$, the charge power limit, and $(E_{\max}-E)/(\eta_c\Delta t)$. Remaining surplus is curtailed and export equals $T$. If $P<T$, discharging is the minimum of $T-P$, the discharge power limit, and $(E-E_{\min})\eta_d/\Delta t$. Actual export is $P+D$ and any residual deficit is recorded as shortfall. There is no grid import, simultaneous charge/discharge, self-discharge, thermal battery model or degradation model. Physical balances are checked separately from solver feasibility.
+
+The reactive policy computes a target by clipping current modeled PV to
+$[\max(0,P_{\rm grid,prev}-r),\min(P_0,P_{\rm grid,prev}+r)]$ and applies the same actual battery-feedback rule. It does not receive forecasts. Unbuffered PV exports modeled available PV without charging, discharging or curtailment. These different-policy contexts must not be pooled with the same-MPC attribution contrasts.
+
+Equivalent full cycles use internal-energy charge/discharge throughput divided by twice nominal capacity. This is an accounting proxy, not a battery lifetime estimate. Solver success, constraints, physical bounds, source identities and daily state chains are checked; difficult intervals are not silently replaced with another control policy.
+
+\section{Provenance, independent audits and limits}
+\begin{table}[htbp]\centering\small
+\caption{Completed audit scopes inherited from the approved study record. These counts refer to prior computational audits, not new experiments performed during LaTeX conversion.}\label{tab:s_audit}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+Evidence stage&Retained check&Boundary\\\midrule
+Common-cohort forecasting&57 fits; 189 prediction files after classical/training-free references; 2,844 metric values reconstructed, maximum discrepancy $3.69\times10^{-13}$.&Archived arithmetic, not a fresh binary reload of every model by the report author.\\
+Visual sensitivity&12 checkpoints, 36 condition files; 684 independent metrics compared with duplicated summaries, maximum discrepancy $3.47\times10^{-9}$.&Validation-only perturbations, not physical camera outages.\\
+External/penalty study&18 fits, 12 final evaluations; 720 primary metrics, maximum discrepancy $2.27\times10^{-13}$; 108 scaler checks.&Adapted literature implementations; not exact author-code reproductions.\\
+Matched visual control&Six fits and 30 intervention conditions; 864 primary metric values and 2,208 numerical comparisons in the later audit.&Validation-guided development; repeated fits not independent extra seeds.\\
+Frozen June--July forecasts&96 fitted evaluations plus four baselines; 70,512 scalar comparisons, maximum discrepancy $5.55\times10^{-14}$; 15 historical calibration sources checked.&Same-site temporal evidence; checkpoint/image runtime checks distinguished from exported arithmetic.\\
+Initial operation&105 paths, 2,625 daily traces, 3,780,000 minute states; 200,100 scalar comparisons, maximum discrepancy $2.92\times10^{-11}$.&Hypothetical plant; all MILPs not independently re-solved.\\
+Later operation&105 continuous paths, 6,405 daily traces, 9,223,200 states; 514,590 scalar comparisons, maximum discrepancy $1.16444\times10^{-10}$.&Continuous SOC couples days and months; no independent deployments or new operational p-values.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+The common image-cohort SHA-256 is \texttt{27d926defafa462bb04d35e8601e513380a4ca81a47ddca186a78be548b69581}. The original operational evidence archive is identified by \texttt{d91d26ebb11c64df8d750b12f795062e083d508f30e1001344fd968ed363b0ac}; frozen temporal evidence by \texttt{1c7475f731807ec116c5f9cb931f3b19cf0be260e720ad2cb2204c0549d3f9bf}; and later operational evidence by \texttt{5e3a44193885e9a1cf62f431f36cfcf30101997b4554380d91e15ffd3db4e86d}. These are recorded artifact identities, not guarantees of instrument accuracy, author non-exposure or permanent public availability.
+
+The original and later operational campaigns logged 342,000 and 834,480 plans. Respectively 3,000 and 5,737 exceeded the requested relative MIP gap of $10^{-8}$ while implied absolute gaps remained below approximately $10^{-6}$. Absolute-gap termination and relative-gap termination are not interchangeable claims. Realized physical conservation is checked separately. The nominal feasibility threshold is $2\times10^{-6}$ per unit; a successful arithmetic audit does not certify every optimization as independently globally optimal.
+
+The raw-image and checkpoint binaries are not all redistributed inside the manuscript source package. Full machine-readable tables and provenance remain associated with the authors' evidence archives. The publication package supplies reproducible vector figure code using the approved displayed numbers, not new numerical claims. The companion author-facing history ledger records superseded choices and the role of each development stage; it is not a second result pool.
+\end{document}
