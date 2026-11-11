@@ -1,262 +1,38 @@
-# E-SPIKE-X
+# E-SPIKE-X — validated research and submission record
 
-**Residual-Gated Spiking Event Fusion for Ramp- and Uncertainty-Aware Multi-Horizon Solar Irradiance Forecasting**
+**Current scientific manuscript:** *Conditional residual fusion of sky images for multi-horizon solar irradiance forecasting: Visual contribution, temporal transfer and PV–battery trade-offs.*
 
-E-SPIKE-X is a research codebase for short-term solar irradiance forecasting from co-located irradiance measurements, all-sky imager (ASI) sequences, and ASI-derived cloud-cover metadata. The method treats sky images as an event-selective residual correction source: a numeric branch first predicts the irradiance baseline, and an event-based image branch contributes sparse residual corrections mainly during cloud-driven ramp events and unstable sky regimes.
+**Source-of-record:** coauthor-approved integrated manuscript **v0.14**. **Publication package:** Elsevier LaTeX **v0.15.1** (the quality-checked author deliverable; see [release status](docs/RELEASE_STATUS.md)). The tracked [submission/v15](submission/v15/) folder is the original v0.15 LaTeX source, **not** the patched v0.15.1 binaries. Avoid substituting one for the other.
 
-The repository contains deterministic and probabilistic experiments used for the manuscript:
+## Research at a glance
 
-> **E-SPIKE-X: Residual-Gated Spiking Event Fusion for Ramp- and Uncertainty-Aware Multi-Horizon Solar Irradiance Forecasting**
+The revised investigation includes an audited common cohort (7,955 image-matched samples), an initial 57-fit neural campaign plus 18 adapter/penalty fits and six matched visual-information fits (81 fit records); a **frozen 48-checkpoint** evaluation on **June and July 2026**, with **3,134 eligible forecast issues** (96 model–month evaluations); and two separate hypothetical PV–battery fixed-controller campaigns of **105 continuous trajectories each**, over 25 and 61 days, respectively.
 
-## Main idea
+The 60-minute visual-retained versus visual-withheld matched control reduced RMSE from **202.83 to 192.58 W/m²** in June and from **201.55 to 194.57 W/m²** in July. This demonstrates a **bounded same-site temporal visual-information contribution**, not universal spiking superiority. The jointly trained gated SNN did not show general superiority; the later fixed-controller replay found operational trade-offs, not unqualified benefits. See [the post-review development report](docs/POST_REVIEW_DEVELOPMENT_REPORT.md).
 
-- **Numeric baseline:** lagged global horizontal irradiance (GHI) and ASI-derived cloud metadata.
-- **Event image encoding:** DVS-style differencing of consecutive ASI frames to highlight cloud-motion and illumination transitions.
-- **Spiking visual encoder:** lightweight event-based visual feature extractor using `snnTorch`.
-- **Residual-gated fusion:** learned gate controls when image-conditioned residual corrections modify the numeric baseline.
-- **Probabilistic extension:** quantile-regression heads estimate P10/P50/P90 forecasts and uncertainty intervals.
-- **Forecast horizons:** 10, 20, 30, and 60 minutes ahead.
+## Important code provenance warning
 
-## Repository structure
+**The scripts in [code/](code/) and [notebooks/](notebooks/) are the original pre-revision seven-month research implementation.** They have *not* been validated as reproducing the corrected 7,955-sample cohort, the new 81-fit record, June/July frozen evaluation, or the two 105-path PV–BESS results. Do **not** present their old 70/15/15 split, nearest-time matching, original variants, or their output as the final reported methods. These files are retained for provenance, not removed or silently rewritten. Their original history remains in Git.
 
-```text
-E-SPIKE-X/
-├── code/
-│   ├── espikex_deterministic_7months_colab_journal.py
-│   ├── espikex_probabilistic_7months_colab.py
-│   └── generate_asi_event_example_colab.py
-├── notebooks/
-│   └── espikex_deterministic_7months_colab_export.py
-├── data/
-│   ├── zips/        # daily ASI ZIP files, not tracked by git
-│   └── csv/         # GHI and ASI metadata CSV files, not tracked by git
-├── cache/
-│   └── images/      # extracted ASI images, not tracked by git
-├── figures/         # generated figures, not tracked by git by default
-├── runs/            # experiment outputs, not tracked by git
-├── docs/
-│   ├── DATA_AVAILABILITY.md
-│   ├── REPRODUCIBILITY.md
-│   └── MODEL_CARD.md
-├── requirements.txt
-├── environment.yml
-├── CITATION.cff
-├── codemeta.json
-├── LICENSE
-└── README.md
-```
+The corrected execution components and frozen evidence archives reside in the project Drive under `E-SPIKE-X/revisions/`; the small GitHub code tree **does not yet constitute an independently complete rerun package**. Consult [REPRODUCIBILITY](docs/REPRODUCIBILITY.md), [release manifest](docs/RELEASE_MANIFEST.md), and [legacy code notice](docs/LEGACY_CODE_NOTICE.md) before using any commands. No new “one-click reproduction” command is claimed.
 
-## Data sources
+## Project map
 
-The raw data are publicly available from the NREL/NLR MIDC services:
+- [submission/v15/](submission/v15/) — original modular Elsevier LaTeX source, bibliography, figures, supplementary tables, source history.
+- [docs/POST_REVIEW_DEVELOPMENT_REPORT.md](docs/POST_REVIEW_DEVELOPMENT_REPORT.md) — 15-stage response to the Applied Soft Computing review concerns.
+- [docs/RELEASE_STATUS.md](docs/RELEASE_STATUS.md) — authority hierarchy, what is and is not in GitHub.
+- [docs/RELEASE_MANIFEST.md](docs/RELEASE_MANIFEST.md) — execution-stage provenance and validation scope.
+- [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) — exact-data/evidence availability and limits.
+- [code/](code/), [notebooks/](notebooks/) — **legacy** scripts, preserved unchanged as historical artifacts.
 
-- **BMS irradiance measurements:** <https://midcdmz.nlr.gov/apps/sitehome.pl?site=BMS>
-- **SRRL ASI-16 all-sky imager products:** <https://midcdmz.nlr.gov/apps/sitehome.pl?site=SRRLASI>
+## Data access and licensing
 
-This repository does **not** redistribute the raw SRRL/MIDC data. The processed multi-month dataset used for model training and evaluation can be regenerated from the public sources using the preprocessing pipeline in the scripts.
+Ground GHI and all-sky images originate from the National Renewable Energy Laboratory's SRRL/BMS and ASI services. Raw sky ZIPs (~GB), instrument CSVs, trained checkpoints and complete replay traces are **not committed** here. Separate provider terms apply to the datasets. The repository itself remains private until the authors explicitly approve a public release and perform a credential, license, consent and anonymization audit.
 
-The manuscript used seven non-contiguous months selected for seasonal and sky-regime diversity:
+## Publication interpretation
 
-```text
-2025-08, 2025-09, 2025-11, 2026-01, 2026-02, 2026-04, 2026-05
-```
+This is a predictive-comparison and retrospective simulation study, not physical deployment, an independently replicated public SOTA leaderboard, evidence that SNN hardware saves energy, or proof of cross-site generalization. Historical April/May test observations informed development, while June/July were reported as unused before their frozen evaluation. Journal-specific submission requirements still apply.
 
-## Expected data layout
+## Citation and contact
 
-Place downloaded files under:
-
-```text
-E-SPIKE-X/data/zips/       # daily ASI image ZIP files
-E-SPIKE-X/data/csv/        # monthly GHI and ASI cloud metadata CSV files
-```
-
-Expected CSV naming convention:
-
-```text
-GHI-08-2025.csv
-GHI-09-2025.csv
-GHI-11-2025.csv
-GHI-01-2026.csv
-GHI-02-2026.csv
-GHI-04-2026.csv
-GHI-05-2026.csv
-
-ASI_meta_cloud-08-2025.csv
-ASI_meta_cloud-09-2025.csv
-ASI_meta_cloud-11-2025.csv
-ASI_meta_cloud-01-2026.csv
-ASI_meta_cloud-02-2026.csv
-ASI_meta_cloud-04-2026.csv
-ASI_meta_cloud-05-2026.csv
-```
-
-The ASI extraction code expects image names of the form:
-
-```text
-YYYYMMDDHHMMSS_11.jpg
-```
-
-where `11` is the default ASI camera suffix used in the experiments.
-
-## Installation
-
-### Option 1: local Python environment
-
-```bash
-git clone https://github.com/bahgatayasi-lab/E-SPIKE-X.git
-cd E-SPIKE-X
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-### Option 2: conda
-
-```bash
-conda env create -f environment.yml
-conda activate espikex
-```
-
-### Option 3: Google Colab
-
-The scripts are written to support a Google Drive project layout. In Colab:
-
-```python
-from google.colab import drive
-drive.mount('/content/drive')
-```
-
-Then place the repository under:
-
-```text
-/content/drive/MyDrive/E-SPIKE-X
-```
-
-and install the additional dependency:
-
-```bash
-pip install snntorch
-```
-
-## Quick start
-
-### 1. Prepare data only
-
-```bash
-python code/espikex_deterministic_7months_colab_journal.py \
-    --project_dir . \
-    --variant v2 \
-    --prepare_only
-```
-
-This extracts ASI images, merges GHI and cloud metadata, builds DVS-style events, and creates the supervised multi-horizon dataset manifest.
-
-### 2. Run deterministic experiments
-
-```bash
-python code/espikex_deterministic_7months_colab_journal.py \
-    --project_dir . \
-    --variant v1 \
-    --mode all_journal \
-    --seeds 0 1 2
-
-python code/espikex_deterministic_7months_colab_journal.py \
-    --project_dir . \
-    --variant v2 \
-    --mode all_journal \
-    --seeds 0 1 2
-```
-
-Available deterministic modes:
-
-```text
-num_only
-img_only
-direct_fusion
-fusion
-fusion_pretrained
-all
-all_journal
-```
-
-### 3. Run probabilistic quantile experiments
-
-```bash
-python code/espikex_probabilistic_7months_colab.py \
-    --project_dir . \
-    --variant v2 \
-    --mode all_prob \
-    --seeds 0 1 2 \
-    --batch_size 128
-```
-
-Available probabilistic modes:
-
-```text
-num_quantile
-img_quantile
-direct_fusion_quantile
-fusion_quantile
-fusion_pretrained_quantile
-all_prob
-```
-
-### 4. Generate the ASI event-encoding example figure
-
-```bash
-python code/generate_asi_event_example_colab.py \
-    --project_dir . \
-    --theta 0.08 \
-    --day 20260516
-```
-
-Outputs are saved in `figures/`.
-
-## Main outputs
-
-The scripts write results to `runs/`:
-
-```text
-runs/deterministic_7months/<variant>/
-runs/probabilistic_7months/<variant>/
-```
-
-Typical outputs include:
-
-- `manifest_*.json`
-- `results_<variant>_<mode>_seedX.json`
-- `summary_<variant>_<mode>_3seeds.json`
-- `predictions_<variant>_<mode>_seedX.csv`
-- `table_<variant>_overall_rmse.csv/.tex`
-- month-wise and weather-regime summaries
-- gate/alpha analysis files
-- reliability and interval-width summaries for probabilistic runs
-
-## Reproducibility notes
-
-- The scripts use chronological 70/15/15 train/validation/test splitting.
-- The default random seeds are `0 1 2`.
-- Targets are standardized using the training subset only and reported after inverse standardization in W/m².
-- Ramp-subset metrics use the 75th percentile of ramp magnitude in the test subset.
-- Default horizons are `[10, 20, 30, 60]` minutes, represented internally by `[1, 2, 3, 6]` 10-minute steps.
-
-## Citation
-If you use this repository, please cite the manuscript and the public SRRL/MIDC data sources. A machine-readable citation file is provided in `CITATION.cff`.
-Data citation for BMS:
-```text
-Andreas, A.; Stoffel, T. (1981). NREL Solar Radiation Research Laboratory (SRRL): Baseline Measurement System (BMS); Golden, Colorado (Data). NREL Report No. DA-5500-56488. doi:10.5439/1052221.
-```
-SRRL ASI-16 data source:
-```text
-National Renewable Energy Laboratory. SRRL ASI-16 All-Sky Imager Data. https://midcdmz.nlr.gov/apps/sitehome.pl?site=SRRLASI
-```
-## License
-The source code in this repository is released under the MIT License. See `LICENSE`.
-The SRRL/MIDC data are not redistributed in this repository and remain subject to the terms and citation requirements of the original data provider.
-## Contact
-Bahgat Ayasi  
-Department of Computer System Engineering, Arab American University (AAUP), Jenin, Palestine  
-Department of Computer Science, University of Jaen, Spain  
-Email: ba000034@red.ujaen.es , bahgat.ayasi@aaup.edu
-
-
+The existing [CITATION.cff](CITATION.cff) is a historical repository record; confirm final title, publication status and DOI before citation metadata is updated for a journal article. See submission author disclosures for correspondence. The MIT license covers code only, not third-party data.

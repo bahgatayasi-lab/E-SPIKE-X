@@ -1,56 +1,26 @@
-# Reproducibility guide
+# Reproducibility — corrected study v0.14 / submission v0.15.1
 
-## 1. Prepare the directory structure
+## Critical warning
+The quick-start commands previously presented in this repository run the **older seven-month scripts**, not the frozen revised experimental campaign. This correction is intentional: presenting the original scripts as an implementation of the new exact-history cohort would be scientifically incorrect. Keep the historical files for audit, but do not use them to reconstruct the final numerical tables.
 
-```bash
-mkdir -p data/zips data/csv cache/images runs figures
-```
+## Source hierarchy
+1. Final science/interpretation: coauthor-approved integrated manuscript `E_SPIKE_X_Integrated_Manuscript_v0_14.docx` and independent audit releases for v0.4, v0.9, v0.12 and v0.14.
+2. Published-format content: checked Elsevier `v0.15.1` author packages; `submission/v15/` on this branch is the preceding v0.15 source.
+3. Inputs, weights, numeric predictions, and exact stages: authenticated Drive research archive under `E-SPIKE-X/revisions/`.
+4. Historic scripts under `code/` and `notebooks/`: earlier ASOC/Measurement development, **not final execution sources**.
 
-Place public SRRL/MIDC files into:
+## Corrected execution sequence and stored evidence
+- `v03_gpu/`: common 7,955-sample image cohort; training-only feature standardization; deterministic and quantile model checkpoints, predictions and metrics.
+- `v06_external_gate/`, v0.7 stage: adapted WA-CNN/TMMF, frozen-reference penalty pair, matched visual retained/withheld, sensitivity/audit outputs.
+- `v08_pv_bess/`: first fixed-controller 25-day, 105-trajectory hypothetical PV-BESS campaign, completed and independently audited in v0.9.
+- `v11_1_temporal_confirmation/`: 48 existing checkpoints, historic reproduction, two unseen development-wise same-site months (1,568/1,566 eligible issues), 96 checkpoint–month evaluations, four training-free reference evaluations, audited in v0.12.
+- `v13_temporal_pv_bess/`: same engine/controller/scenarios, 105 *continuous* trajectories across June 1–July 31, including actual SOC carryover across month boundary; independently audited in v0.14.
 
-```text
-data/zips/       # daily ASI ZIP files
-data/csv/        # monthly GHI and ASI cloud metadata CSV files
-```
+## External data requirements
+Use original NREL SRRL BMS 1-minute GHI, ASI-16 camera 11 images, and matching BRBG/CDOC cloud products; preserve original timestamps and file hashes. Exact photo sequences and 10/20/30/60 minute targets are mandatory; future GHI cannot be an input to the forecaster. June and July must remain evaluation-only if the reported frozen claims are to be reproduced. Missing ASI history windows must be excluded under the documented mask, not silently filled.
 
-## 2. Data preparation check
+## Reproduction versus arithmetic checking
+The final paper's prior audits independently recomputed metrics from archived prediction/replay arrays; they do not certify fresh byte-level retraining or author-code replication of external methods. PV physics checks are not independent re-solving of every MILP. Full machine-readable evidence and author-approved sharing plan are required for external reproduction; the GitHub tracked tree alone is currently insufficient.
 
-```bash
-python code/espikex_deterministic_7months_colab_journal.py     --project_dir .     --variant v2     --prepare_only
-```
-
-## 3. Deterministic experiments
-
-```bash
-python code/espikex_deterministic_7months_colab_journal.py     --project_dir .     --variant v1     --mode all_journal     --seeds 0 1 2
-
-python code/espikex_deterministic_7months_colab_journal.py     --project_dir .     --variant v2     --mode all_journal     --seeds 0 1 2
-```
-
-## 4. Probabilistic experiments
-
-```bash
-python code/espikex_probabilistic_7months_colab.py     --project_dir .     --variant v2     --mode all_prob     --seeds 0 1 2     --batch_size 128
-```
-
-## 5. Event-encoding figure
-
-```bash
-python code/generate_asi_event_example_colab.py     --project_dir .     --theta 0.08     --day 20260516
-```
-
-## Default months
-
-```text
-2025-08, 2025-09, 2025-11, 2026-01, 2026-02, 2026-04, 2026-05
-```
-
-## Default settings
-
-- Train/validation/test split: chronological 70/15/15.
-- Forecast horizons: 10, 20, 30, and 60 minutes.
-- DVS-style event threshold: theta = 0.08.
-- Spiking simulation steps: 4.
-- Optimizer: AdamW.
-- Early stopping patience: 10 epochs for main training.
-- Seeds: 0, 1, and 2.
+## Safety of repository cleanup
+Do not delete legacy scripts, checkpoint evidence, historical commits or Drive ZIPs. Do not upload original ~8 GB images or trained weights indiscriminately, and never store tokens, Colab credentials, or private reviewer communications in Git. Before an eventual public release, choose what to distribute, check third-party license and source DOI, remove secrets, and verify declared input paths.
