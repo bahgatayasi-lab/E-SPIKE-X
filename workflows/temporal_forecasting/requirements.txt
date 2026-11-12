@@ -1,0 +1,6 @@
+numpy==2.4.6
+pandas==2.2.3
+Pillow==11.3.0
+snntorch==1.0.0
+opencv-python-headless==5.0.0.93
+pytest==9.0.2

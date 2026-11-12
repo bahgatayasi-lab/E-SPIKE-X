@@ -1,39 +1,68 @@
-# E-SPIKE-X — validated research and submission record
+# E-SPIKE-X
 
-**Current scientific manuscript:** *Conditional residual fusion of sky images for multi-horizon solar irradiance forecasting: Visual contribution, temporal transfer and PV–battery trade-offs.*
+Research code for multi-horizon solar irradiance forecasting from all-sky images,
+irradiance history and cloud products, with fixed-controller photovoltaic-battery
+evaluation.
 
-**Source-of-record:** coauthor-approved integrated manuscript **v0.14**. **Publication package:** Elsevier LaTeX **v0.15.1** (the quality-checked author deliverable; see [release status](docs/RELEASE_STATUS.md)). The tracked [submission/v15](submission/v15/) folder is the original v0.15 LaTeX source, **not** the patched v0.15.1 binaries. Avoid substituting one for the other.
+## Scope
 
-## Research at a glance
+The framework compares numerical prediction, conventional and spiking visual
+encoders, direct fusion and gated residual correction at 10, 20, 30 and 60 minutes.
+It includes quantile forecasts, matched component/information controls,
+frozen same-site temporal evaluation and hypothetical PV-BESS simulation.
+A useful visual input is not evidence of universal spiking superiority,
+calibrated confidence in the gate, or measured hardware energy savings.
 
-The revised investigation includes an audited common cohort (7,955 image-matched samples), an initial 57-fit neural campaign plus 18 adapter/penalty fits and six matched visual-information fits (81 fit records); a **frozen 48-checkpoint** evaluation on **June and July 2026**, with **3,134 eligible forecast issues** (96 model–month evaluations); and two separate hypothetical PV–battery fixed-controller campaigns of **105 continuous trajectories each**, over 25 and 61 days, respectively.
+## Code
 
-The 60-minute visual-retained versus visual-withheld matched control reduced RMSE from **202.83 to 192.58 W/m²** in June and from **201.55 to 194.57 W/m²** in July. This demonstrates a **bounded same-site temporal visual-information contribution**, not universal spiking superiority. The jointly trained gated SNN did not show general superiority; the later fixed-controller replay found operational trade-offs, not unqualified benefits. See [the post-review development report](docs/POST_REVIEW_DEVELOPMENT_REPORT.md).
+| Directory | Purpose |
+|---|---|
+| `workflows/training/` | Exact-history data preparation, common-cohort CNN/SNN training and classical references |
+| `workflows/benchmarks/` | Adapted WA-CNN/TMMF comparisons and paired gate-penalty experiment |
+| `workflows/visual_controls/` | Matched visual-retained/withheld training and sensitivity analysis |
+| `workflows/temporal_forecasting/` | Historical checkpoint verification and frozen June/July evaluation |
+| `workflows/pv_bess/` | Fixed plant/controller engine and continuous later-period replay |
+| `tools/check_repository.py` | Dependency-free source-integrity and packaging checks |
 
-## Important code provenance warning
+Source files are extracted from the retained execution packages. Internal module
+names and identifiers are preserved to maintain checkpoint and provenance
+compatibility. Local vendored copies are deliberate: run each workflow in its own
+process/environment rather than combining similarly named modules.
 
-**The scripts in [code/](code/) and [notebooks/](notebooks/) are the original pre-revision seven-month research implementation.** They have *not* been validated as reproducing the corrected 7,955-sample cohort, the new 81-fit record, June/July frozen evaluation, or the two 105-path PV–BESS results. Do **not** present their old 70/15/15 split, nearest-time matching, original variants, or their output as the final reported methods. These files are retained for provenance, not removed or silently rewritten. Their original history remains in Git.
+## Getting started
 
-Selected corrected **execution source packages** from v0.6, v0.7, v0.8.1, v0.11.1 and the v0.13 adapter are now preserved under [reproducibility/](reproducibility/). Full frozen evidence archives, model weights and datasets remain on Drive, so this GitHub snapshot **is not yet a complete stand-alone rerun package**. Consult [REPRODUCIBILITY](docs/REPRODUCIBILITY.md), [release manifest](docs/RELEASE_MANIFEST.md), and [legacy code notice](docs/LEGACY_CODE_NOTICE.md) before using any commands. No new “one-click reproduction” command is claimed.
+```bash
+git clone https://github.com/bahgatayasi-lab/E-SPIKE-X.git
+cd E-SPIKE-X
+python tools/check_repository.py
+```
 
-## Project map
+Read [Reproducing the experiments](docs/REPRODUCING.md) for dependencies, inputs,
+entry points and safe output paths. The repository check uses only the Python
+standard library; it does **not** train models or regenerate reported results.
 
-- [reproducibility/](reproducibility/) — mirrored revised execution sources, provenance, and dependency notes (no large datasets or weights).
-- [submission/v15/](submission/v15/) — original modular Elsevier LaTeX source, bibliography, figures, supplementary tables, source history.
-- [docs/POST_REVIEW_DEVELOPMENT_REPORT.md](docs/POST_REVIEW_DEVELOPMENT_REPORT.md) — 15-stage response to the Applied Soft Computing review concerns.
-- [docs/RELEASE_STATUS.md](docs/RELEASE_STATUS.md) — authority hierarchy, what is and is not in GitHub.
-- [docs/RELEASE_MANIFEST.md](docs/RELEASE_MANIFEST.md) — execution-stage provenance and validation scope.
-- [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) — exact-data/evidence availability and limits.
-- [code/](code/), [notebooks/](notebooks/) — **legacy** scripts, preserved unchanged as historical artifacts.
+## Data and model access
 
-## Data access and licensing
+Raw ASI images, instrument CSVs, trained checkpoints, saved prediction tables and
+minute-level operating traces are not bundled. Exact replay requires those
+external artifacts and the recorded run environments. See [Data and artifacts](docs/DATA.md).
+This is a source-code release, not a complete self-contained dataset or pretrained
+model download.
 
-Ground GHI and all-sky images originate from the National Renewable Energy Laboratory's SRRL/BMS and ASI services. Raw sky ZIPs (~GB), instrument CSVs, trained checkpoints and complete replay traces are **not committed** here. Separate provider terms apply to the datasets. The repository itself remains private until the authors explicitly approve a public release and perform a credential, license, consent and anonymization audit.
+## Research boundaries
 
-## Publication interpretation
+Temporal transfer is evaluated at one site and camera; it does not establish
+cross-site or all-season generalization. PV-BESS results are simulations, not
+measured plant performance. Probabilistic coverage and operating benefits depend
+on period and policy. Adapted external methods are not author-code replications.
 
-This is a predictive-comparison and retrospective simulation study, not physical deployment, an independently replicated public SOTA leaderboard, evidence that SNN hardware saves energy, or proof of cross-site generalization. Historical April/May test observations informed development, while June/July were reported as unused before their frozen evaluation. Journal-specific submission requirements still apply.
+## Citation, history and license
 
-## Citation and contact
+Use [CITATION.cff](CITATION.cff) to cite the software and record the exact commit
+used. No journal publication or DOI is assigned by this repository.
+[HISTORY.md](HISTORY.md) briefly records the project's development and preserved
+source snapshot. Manuscripts and submission correspondence are intentionally
+excluded from the active code tree.
 
-The existing [CITATION.cff](CITATION.cff) is a historical repository record; confirm final title, publication status and DOI before citation metadata is updated for a journal article. See submission author disclosures for correspondence. The MIT license covers code only, not third-party data.
+The existing [MIT license](LICENSE) applies to project code; third-party data and
+dependencies retain their own terms.

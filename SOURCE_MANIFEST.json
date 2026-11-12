@@ -1,0 +1,517 @@
+{
+  "archive_sha256": {
+    "v06_external_gate_execution.zip": "57102c389e76ceab4e948cb15dfc1ab72704b9ea7624b6559c43ff1a5acceb1e",
+    "v07_visual_controls_execution.zip": "9d5b704906e4eb2751b59f7177b14a1170bfbdc04e8ef19c1fcc5bca31a7e5c6",
+    "v08_pv_bess_execution_v081.zip": "4eaf898c633cc3c86d92ff98d109ddcb8df1ec80d40a5896125ac84d2aa8fc81",
+    "v11_1_temporal_confirmation_execution.zip": "f571ad6b41cb5b5db1c3deeb0e026054ef755861df18ad94db9fcd8494f29818"
+  },
+  "files": {
+    "workflows/benchmarks/code/evaluate_stage.py": {
+      "bytes": 8081,
+      "origin": "v06_external_gate_execution.zip::E_SPIKE_X_External_Benchmarks_v0_6/code/evaluate_stage.py",
+      "sha256": "a24be73499a22c4662f15e6876aabd46a8ae65b4756efbd826a82af9c8e69fc1"
+    },
+    "workflows/benchmarks/code/external_models.py": {
+      "bytes": 9879,
+      "origin": "v06_external_gate_execution.zip::E_SPIKE_X_External_Benchmarks_v0_6/code/external_models.py",
+      "sha256": "eed7df79235e35e3e5d668357534154d636af2745e2bf6278f25ac6947676117"
+    },
+    "workflows/benchmarks/code/protocol.py": {
+      "bytes": 2923,
+      "origin": "v06_external_gate_execution.zip::E_SPIKE_X_External_Benchmarks_v0_6/code/protocol.py",
+      "sha256": "183a893870f6b5ec3141033f08d8bafcd60e3eeff9f89a21dcaa65fb85f2e1d1"
+    },
+    "workflows/benchmarks/code/run_stage.py": {
+      "bytes": 8772,
+      "origin": "v06_external_gate_execution.zip::E_SPIKE_X_External_Benchmarks_v0_6/code/run_stage.py",
+      "sha256": "e82e6b9b06e0c85d792f5e88cf70acb8e943bd6518a419e314a88974f7c56c68"
+    },
+    "workflows/benchmarks/code/source_controls.py": {
+      "bytes": 4661,
+      "origin": "v06_external_gate_execution.zip::E_SPIKE_X_External_Benchmarks_v0_6/code/source_controls.py",
+      "sha256": "c00698d4e6595e613b0303b20f0e15e2d50a92fe7d4c6847640b38f8d6605af2"
+    },
+    "workflows/benchmarks/code/stage_data.py": {
+      "bytes": 7219,
+      "origin": "v06_external_gate_execution.zip::E_SPIKE_X_External_Benchmarks_v0_6/code/stage_data.py",
+      "sha256": "31a259377898fd4d3276df6f89af3367759c6a6dc63874b9a5aad561f9dd1879"
+    },
+    "workflows/benchmarks/code/stage_training.py": {
+      "bytes": 14017,
+      "origin": "v06_external_gate_execution.zip::E_SPIKE_X_External_Benchmarks_v0_6/code/stage_training.py",
+      "sha256": "5583c2bb87b20d62642d5de361027976ab4db5ea13405859a6b4f54099f780a6"
+    },
+    "workflows/benchmarks/docs/PROTOCOL.md": {
+      "bytes": 5867,
+      "origin": "v06_external_gate_execution.zip::E_SPIKE_X_External_Benchmarks_v0_6/docs/PROTOCOL.md",
+      "sha256": "88b4f4845c6cd71450cacf13f0741b3bd1573fb6c6ceb42ce31b18600aba6964"
+    },
+    "workflows/benchmarks/docs/REFERENCES.bib": {
+      "bytes": 764,
+      "origin": "v06_external_gate_execution.zip::E_SPIKE_X_External_Benchmarks_v0_6/docs/REFERENCES.bib",
+      "sha256": "5e5ab65d14418c4c181facf65219e123a4d017c79b31bc1454bca4785e586bd3"
+    },
+    "workflows/benchmarks/docs/SOURCE_MAPPING.md": {
+      "bytes": 6807,
+      "origin": "v06_external_gate_execution.zip::E_SPIKE_X_External_Benchmarks_v0_6/docs/SOURCE_MAPPING.md",
+      "sha256": "ecdde5360a07dfc1e0ee109c22247e9b46ac900d67a40bf34511261bedec55eb"
+    },
+    "workflows/benchmarks/docs/source_file_provenance.json": {
+      "bytes": 601,
+      "origin": "v06_external_gate_execution.zip::E_SPIKE_X_External_Benchmarks_v0_6/docs/source_file_provenance.json",
+      "sha256": "186be73f5f162fa4e82aa5d806c86005b36cbf93fed1010fc904163df310103b"
+    },
+    "workflows/benchmarks/legacy_v03/checkpoints.py": {
+      "bytes": 4714,
+      "origin": "v06_external_gate_execution.zip::E_SPIKE_X_External_Benchmarks_v0_6/legacy_v03/checkpoints.py",
+      "sha256": "1786f5bbfb210ebb89cce014d55061a6140e380be4547c782633eca4c9b7ec68"
+    },
+    "workflows/benchmarks/legacy_v03/image_data.py": {
+      "bytes": 1462,
+      "origin": "v06_external_gate_execution.zip::E_SPIKE_X_External_Benchmarks_v0_6/legacy_v03/image_data.py",
+      "sha256": "2f73a4a4278c8d8158500af68413b1c1142f1b2857209d7e7fdb3be39df82b71"
+    },
+    "workflows/benchmarks/legacy_v03/models.py": {
+      "bytes": 6344,
+      "origin": "v06_external_gate_execution.zip::E_SPIKE_X_External_Benchmarks_v0_6/legacy_v03/models.py",
+      "sha256": "d00dfafc63243007525b6ed7e412873fa737af665119776c1a67df8d9e38a93e"
+    },
+    "workflows/benchmarks/legacy_v03/solar_reference.py": {
+      "bytes": 2261,
+      "origin": "v06_external_gate_execution.zip::E_SPIKE_X_External_Benchmarks_v0_6/legacy_v03/solar_reference.py",
+      "sha256": "6cef650e69b9414d0c0b06100e6a458583a811a9ffc75a5de88e8ba330bbefab"
+    },
+    "workflows/benchmarks/legacy_v03/train_revised.py": {
+      "bytes": 15574,
+      "origin": "v06_external_gate_execution.zip::E_SPIKE_X_External_Benchmarks_v0_6/legacy_v03/train_revised.py",
+      "sha256": "d91e524e143f9e8db07304a004748cbf22dd56f637d37f77c5f9b0bbc1055c46"
+    },
+    "workflows/benchmarks/legacy_v03/validation_core.py": {
+      "bytes": 12917,
+      "origin": "v06_external_gate_execution.zip::E_SPIKE_X_External_Benchmarks_v0_6/legacy_v03/validation_core.py",
+      "sha256": "27efd157cefc9fe970c27d1a781f43891235dbd0a8400614548e5cebf41f75e2"
+    },
+    "workflows/benchmarks/tests/test_stage.py": {
+      "bytes": 11644,
+      "origin": "v06_external_gate_execution.zip::E_SPIKE_X_External_Benchmarks_v0_6/tests/test_stage.py",
+      "sha256": "a01e7afd9fb5c8bcaf31e826dc088b6b2c44be6c178b230596db0c52bb820711"
+    },
+    "workflows/pv_bess/code/bootstrap.py": {
+      "bytes": 154,
+      "origin": "git:cf7f68bfc5e7be5df9ec62906ca2592b5310e578:reproducibility/v13_temporal_pv_bess/code/bootstrap.py",
+      "sha256": "8279b678e9db21afdfc4c9a26879a60e3a54ab6c57e51affd5e47d6cf6ef43a3"
+    },
+    "workflows/pv_bess/code/run_temporal_pv_bess.py": {
+      "bytes": 5037,
+      "origin": "git:cf7f68bfc5e7be5df9ec62906ca2592b5310e578:reproducibility/v13_temporal_pv_bess/code/run_temporal_pv_bess.py",
+      "sha256": "068735be912ec9cb6a2b8c6234e7e3d287a9da4748665df6b4873ae5951b3fb0"
+    },
+    "workflows/pv_bess/code/temporal_operational.py": {
+      "bytes": 30208,
+      "origin": "git:cf7f68bfc5e7be5df9ec62906ca2592b5310e578:reproducibility/v13_temporal_pv_bess/code/temporal_operational.py",
+      "sha256": "03da8611bad3912905b6bf86d47f208e9f03dbc381c9c5726d8c8492fb7adebd"
+    },
+    "workflows/pv_bess/docs/PROTOCOL.md": {
+      "bytes": 7778,
+      "origin": "git:cf7f68bfc5e7be5df9ec62906ca2592b5310e578:reproducibility/v13_temporal_pv_bess/PROTOCOL.md",
+      "sha256": "6f9d2c6759af9a806f5a563239fd5d6481197a4fb350071740c23999f3f249c0"
+    },
+    "workflows/pv_bess/docs/READ_RESULTS.md": {
+      "bytes": 1810,
+      "origin": "E_SPIKE_X_Temporal_PV_BESS_v0_13.zip::docs/READ_RESULTS.md",
+      "sha256": "fc5d85f6dff0fd98fb846c9bbf9adc33f5ebf2721cfba5e92ff6d5509832a303"
+    },
+    "workflows/pv_bess/reference/identities.json": {
+      "bytes": 827,
+      "origin": "git:cf7f68bfc5e7be5df9ec62906ca2592b5310e578:reproducibility/v13_temporal_pv_bess/reference/identities.json",
+      "sha256": "6fc73371f44f3de787c8a6bfd961e93c5722aad5ad9d3ee1258c13805e6a145c"
+    },
+    "workflows/pv_bess/reference/v08_locked_plan.json": {
+      "bytes": 16801,
+      "origin": "git:cf7f68bfc5e7be5df9ec62906ca2592b5310e578:reproducibility/v13_temporal_pv_bess/reference/v08_locked_plan.json",
+      "sha256": "47050a033852d7707d3da1de90b66b567761d60ed89d5c2f44bae4e1ce645a95"
+    },
+    "workflows/pv_bess/requirements.txt": {
+      "bytes": 110,
+      "origin": "git:cf7f68bfc5e7be5df9ec62906ca2592b5310e578:reproducibility/v13_temporal_pv_bess/requirements.txt",
+      "sha256": "c1aa5f6f8a3781966285b985416a7f4d850490fb6b00ccb7695c2878f0c62b09"
+    },
+    "workflows/pv_bess/tests/test_temporal_adapter.py": {
+      "bytes": 7357,
+      "origin": "git:cf7f68bfc5e7be5df9ec62906ca2592b5310e578:reproducibility/v13_temporal_pv_bess/tests/test_temporal_adapter.py",
+      "sha256": "747936057667df3a6aa8cced597d52cf8f136247adc3ee3ce99f4e216b68059c"
+    },
+    "workflows/pv_bess/vendor/v081/code/common.py": {
+      "bytes": 3471,
+      "origin": "v08_pv_bess_execution_v081.zip::E_SPIKE_X_PV_BESS_v0_8_1/code/common.py",
+      "sha256": "88c0f93b57e03d6ffa0b01dfd8bb64d81ec2cfe59ad9b345a2f062e97c51c76f"
+    },
+    "workflows/pv_bess/vendor/v081/code/mpc.py": {
+      "bytes": 8291,
+      "origin": "v08_pv_bess_execution_v081.zip::E_SPIKE_X_PV_BESS_v0_8_1/code/mpc.py",
+      "sha256": "96bd8b34c237b7c829f04004ae04f65d15ecb9d09bcdb085bc575e0cfd5045ab"
+    },
+    "workflows/pv_bess/vendor/v081/code/physics.py": {
+      "bytes": 4889,
+      "origin": "v08_pv_bess_execution_v081.zip::E_SPIKE_X_PV_BESS_v0_8_1/code/physics.py",
+      "sha256": "7bfba74d439e546fb1de7cc5af8db5e67c86d57dab46c7974400df804f7aa3e8"
+    },
+    "workflows/pv_bess/vendor/v081/code/prepare.py": {
+      "bytes": 15225,
+      "origin": "v08_pv_bess_execution_v081.zip::E_SPIKE_X_PV_BESS_v0_8_1/code/prepare.py",
+      "sha256": "3d1d3489e532abf1fc15c5ee23f597742010d5d715d4478201b4a84f5b6e15ab"
+    },
+    "workflows/pv_bess/vendor/v081/code/replay.py": {
+      "bytes": 20513,
+      "origin": "v08_pv_bess_execution_v081.zip::E_SPIKE_X_PV_BESS_v0_8_1/code/replay.py",
+      "sha256": "9654b6092dee072fcdaa74fd80ffb66e9167efb09e819508c5a67a073bee3c2d"
+    },
+    "workflows/pv_bess/vendor/v081/code/run_pv_bess.py": {
+      "bytes": 3965,
+      "origin": "v08_pv_bess_execution_v081.zip::E_SPIKE_X_PV_BESS_v0_8_1/code/run_pv_bess.py",
+      "sha256": "a3210e49e82d10a3008cbc2274968c34122683ba901f5044087b8ef1820f326f"
+    },
+    "workflows/pv_bess/vendor/v081/docs/PROTOCOL.md": {
+      "bytes": 10546,
+      "origin": "v08_pv_bess_execution_v081.zip::E_SPIKE_X_PV_BESS_v0_8_1/docs/PROTOCOL.md",
+      "sha256": "8a12f1235b4cd85e54728a3f2b691ee29ec3923777ead34f38ae585f1b6bcf3c"
+    },
+    "workflows/pv_bess/vendor/v081/requirements.txt": {
+      "bytes": 41,
+      "origin": "v08_pv_bess_execution_v081.zip::E_SPIKE_X_PV_BESS_v0_8_1/requirements.txt",
+      "sha256": "65b97f7db87e4cdcb0f4157240cfece5b48363b3e6a18fdccf72d6528ebcbf85"
+    },
+    "workflows/pv_bess/vendor/v081/tests/test_pv_bess.py": {
+      "bytes": 11239,
+      "origin": "v08_pv_bess_execution_v081.zip::E_SPIKE_X_PV_BESS_v0_8_1/tests/test_pv_bess.py",
+      "sha256": "e575a6a20eb9d7d8b00ce9480197ba5bba8a14a0e9e105551ae406c05b2b9d34"
+    },
+    "workflows/temporal_forecasting/code/common.py": {
+      "bytes": 6950,
+      "origin": "v11_1_temporal_confirmation_execution.zip::code/common.py",
+      "sha256": "be1ecdd00cb207894c2a40fa71b5ec0cf149c8bf9d1fe403d0242b5c06f492ed"
+    },
+    "workflows/temporal_forecasting/code/frozen_inference.py": {
+      "bytes": 14848,
+      "origin": "v11_1_temporal_confirmation_execution.zip::code/frozen_inference.py",
+      "sha256": "1a1e64d5484a500d3d4a6b9f8817540e01d716c8469b25ecf095acaecf3369ac"
+    },
+    "workflows/temporal_forecasting/code/historical_identity.py": {
+      "bytes": 4625,
+      "origin": "v11_1_temporal_confirmation_execution.zip::code/historical_identity.py",
+      "sha256": "b3c5d8f1c899e6694fd4793341717035a49067ac6176d712f680d22be9bf3a45"
+    },
+    "workflows/temporal_forecasting/code/prepare_confirmation.py": {
+      "bytes": 13545,
+      "origin": "v11_1_temporal_confirmation_execution.zip::code/prepare_confirmation.py",
+      "sha256": "c633ab9492f5c4b56b3d665064747ac3d2b33afebf99ddfaeb39bf43e63f074c"
+    },
+    "workflows/temporal_forecasting/code/repair_provenance.py": {
+      "bytes": 3033,
+      "origin": "v11_1_temporal_confirmation_execution.zip::code/repair_provenance.py",
+      "sha256": "59e625d98f5515e1603672c0fd64215731d8e8b10800ccb9852e1e9c14d87071"
+    },
+    "workflows/temporal_forecasting/code/report_confirmation.py": {
+      "bytes": 9279,
+      "origin": "v11_1_temporal_confirmation_execution.zip::code/report_confirmation.py",
+      "sha256": "f83e57943bc0ed7b8d5f3575cbf80b386c1324f45b96e28ea6228dae90064a76"
+    },
+    "workflows/temporal_forecasting/code/run_confirmation.py": {
+      "bytes": 8418,
+      "origin": "v11_1_temporal_confirmation_execution.zip::code/run_confirmation.py",
+      "sha256": "cfde21ca8c3b87d4e425a1457e0f0be2b4f83fa10ede11e00cf90284e50610ab"
+    },
+    "workflows/temporal_forecasting/docs/LOCKED_PROTOCOL.md": {
+      "bytes": 5607,
+      "origin": "v11_1_temporal_confirmation_execution.zip::docs/LOCKED_PROTOCOL.md",
+      "sha256": "01f75ed628536d18e0ef14a89bdcfe2672270521b852c27d285db1a1c3b7ae28"
+    },
+    "workflows/temporal_forecasting/docs/TARGET_IDENTITY_REPAIR_v0111.md": {
+      "bytes": 4696,
+      "origin": "v11_1_temporal_confirmation_execution.zip::docs/TARGET_IDENTITY_REPAIR_v0111.md",
+      "sha256": "814afcf9836310fefa06f7b9bf2a6719fed781dd2a0993406973fcde24bc3747"
+    },
+    "workflows/temporal_forecasting/docs/ghi_legacy_header.json": {
+      "bytes": 7367,
+      "origin": "v11_1_temporal_confirmation_execution.zip::docs/ghi_legacy_header.json",
+      "sha256": "89f81cdbc018bc6f3a5038959da68cc6b43230268b489d58cee020cc8393a5fa"
+    },
+    "workflows/temporal_forecasting/requirements.txt": {
+      "bytes": 105,
+      "origin": "v11_1_temporal_confirmation_execution.zip::requirements.txt",
+      "sha256": "a44d91a3ae71f640a965f4267defc68f128d8623412231dbf059b6c68344f24b"
+    },
+    "workflows/temporal_forecasting/tests/test_confirmation.py": {
+      "bytes": 10408,
+      "origin": "v11_1_temporal_confirmation_execution.zip::tests/test_confirmation.py",
+      "sha256": "4faa503eb63fdde8e95a141a871159cddcca5e4fde4bd95c873baf36963d8b06"
+    },
+    "workflows/temporal_forecasting/tests/test_historical_identity.py": {
+      "bytes": 8934,
+      "origin": "v11_1_temporal_confirmation_execution.zip::tests/test_historical_identity.py",
+      "sha256": "698223720225d4231106d9dcba3398b2ae203b28b59c8b4a664c39ba4730758f"
+    },
+    "workflows/temporal_forecasting/vendor/code/evaluate_stage.py": {
+      "bytes": 8081,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/code/evaluate_stage.py",
+      "sha256": "a24be73499a22c4662f15e6876aabd46a8ae65b4756efbd826a82af9c8e69fc1"
+    },
+    "workflows/temporal_forecasting/vendor/code/external_models.py": {
+      "bytes": 9879,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/code/external_models.py",
+      "sha256": "eed7df79235e35e3e5d668357534154d636af2745e2bf6278f25ac6947676117"
+    },
+    "workflows/temporal_forecasting/vendor/code/protocol.py": {
+      "bytes": 2923,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/code/protocol.py",
+      "sha256": "183a893870f6b5ec3141033f08d8bafcd60e3eeff9f89a21dcaa65fb85f2e1d1"
+    },
+    "workflows/temporal_forecasting/vendor/code/run_stage.py": {
+      "bytes": 8772,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/code/run_stage.py",
+      "sha256": "e82e6b9b06e0c85d792f5e88cf70acb8e943bd6518a419e314a88974f7c56c68"
+    },
+    "workflows/temporal_forecasting/vendor/code/source_controls.py": {
+      "bytes": 4661,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/code/source_controls.py",
+      "sha256": "c00698d4e6595e613b0303b20f0e15e2d50a92fe7d4c6847640b38f8d6605af2"
+    },
+    "workflows/temporal_forecasting/vendor/code/stage_data.py": {
+      "bytes": 7219,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/code/stage_data.py",
+      "sha256": "31a259377898fd4d3276df6f89af3367759c6a6dc63874b9a5aad561f9dd1879"
+    },
+    "workflows/temporal_forecasting/vendor/code/stage_training.py": {
+      "bytes": 14017,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/code/stage_training.py",
+      "sha256": "5583c2bb87b20d62642d5de361027976ab4db5ea13405859a6b4f54099f780a6"
+    },
+    "workflows/temporal_forecasting/vendor/legacy_v03/audit_and_prepare.py": {
+      "bytes": 12760,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/legacy_v03/audit_and_prepare.py",
+      "sha256": "39a29f52cc2a99aea2c7470d5dc5b1f0c177a3e9461db3a48c68484f01dd0730"
+    },
+    "workflows/temporal_forecasting/vendor/legacy_v03/checkpoints.py": {
+      "bytes": 4714,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/legacy_v03/checkpoints.py",
+      "sha256": "1786f5bbfb210ebb89cce014d55061a6140e380be4547c782633eca4c9b7ec68"
+    },
+    "workflows/temporal_forecasting/vendor/legacy_v03/image_data.py": {
+      "bytes": 1462,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/legacy_v03/image_data.py",
+      "sha256": "2f73a4a4278c8d8158500af68413b1c1142f1b2857209d7e7fdb3be39df82b71"
+    },
+    "workflows/temporal_forecasting/vendor/legacy_v03/models.py": {
+      "bytes": 6344,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/legacy_v03/models.py",
+      "sha256": "d00dfafc63243007525b6ed7e412873fa737af665119776c1a67df8d9e38a93e"
+    },
+    "workflows/temporal_forecasting/vendor/legacy_v03/prepare_images.py": {
+      "bytes": 5131,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/legacy_v03/prepare_images.py",
+      "sha256": "433abbccec995db5376b925c9dbbaabce3a5512d4d2b59d15fb7d7ab25c46e61"
+    },
+    "workflows/temporal_forecasting/vendor/legacy_v03/solar_reference.py": {
+      "bytes": 2261,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/legacy_v03/solar_reference.py",
+      "sha256": "6cef650e69b9414d0c0b06100e6a458583a811a9ffc75a5de88e8ba330bbefab"
+    },
+    "workflows/temporal_forecasting/vendor/legacy_v03/train_revised.py": {
+      "bytes": 15574,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/legacy_v03/train_revised.py",
+      "sha256": "d91e524e143f9e8db07304a004748cbf22dd56f637d37f77c5f9b0bbc1055c46"
+    },
+    "workflows/temporal_forecasting/vendor/legacy_v03/validation_core.py": {
+      "bytes": 12917,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/legacy_v03/validation_core.py",
+      "sha256": "27efd157cefc9fe970c27d1a781f43891235dbd0a8400614548e5cebf41f75e2"
+    },
+    "workflows/temporal_forecasting/vendor_v07/code/audit_v06_exports.py": {
+      "bytes": 14197,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor_v07/code/audit_v06_exports.py",
+      "sha256": "917e9e779a635b9317d4266759c7d1474e2f6cebeef54619d445a7c781bc7f31"
+    },
+    "workflows/temporal_forecasting/vendor_v07/code/paired_analysis.py": {
+      "bytes": 4983,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor_v07/code/paired_analysis.py",
+      "sha256": "9280fe84f482b989efb4caf931e116b8b73da8e6834185718785e6cc772bd299"
+    },
+    "workflows/temporal_forecasting/vendor_v07/code/visual_controls.py": {
+      "bytes": 20624,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor_v07/code/visual_controls.py",
+      "sha256": "cf6632351f2f7423b44d3ebe34a2fa369c0554c42cad45b0a5c8c7f97b2ec762"
+    },
+    "workflows/training/code/audit_and_prepare.py": {
+      "bytes": 12760,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/legacy_v03/audit_and_prepare.py",
+      "sha256": "39a29f52cc2a99aea2c7470d5dc5b1f0c177a3e9461db3a48c68484f01dd0730"
+    },
+    "workflows/training/code/checkpoints.py": {
+      "bytes": 4714,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/legacy_v03/checkpoints.py",
+      "sha256": "1786f5bbfb210ebb89cce014d55061a6140e380be4547c782633eca4c9b7ec68"
+    },
+    "workflows/training/code/image_data.py": {
+      "bytes": 1462,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/legacy_v03/image_data.py",
+      "sha256": "2f73a4a4278c8d8158500af68413b1c1142f1b2857209d7e7fdb3be39df82b71"
+    },
+    "workflows/training/code/models.py": {
+      "bytes": 6344,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/legacy_v03/models.py",
+      "sha256": "d00dfafc63243007525b6ed7e412873fa737af665119776c1a67df8d9e38a93e"
+    },
+    "workflows/training/code/prepare_images.py": {
+      "bytes": 5131,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/legacy_v03/prepare_images.py",
+      "sha256": "433abbccec995db5376b925c9dbbaabce3a5512d4d2b59d15fb7d7ab25c46e61"
+    },
+    "workflows/training/code/run_baselines.py": {
+      "bytes": 4895,
+      "origin": "E_SPIKE_X_Revised_Training_v0_3.zip::code/run_baselines.py",
+      "sha256": "a47d46a8d3740fc1423f534a6ab5d1710bd78ba761cd413b93b02f49a69f229b"
+    },
+    "workflows/training/code/run_image_campaign.py": {
+      "bytes": 4519,
+      "origin": "E_SPIKE_X_Revised_Training_v0_3.zip::code/run_image_campaign.py",
+      "sha256": "462410f1a6795678be56a4d37175cad9f4b3c31ab08c6cd9563e41084bed5ed2"
+    },
+    "workflows/training/code/solar_reference.py": {
+      "bytes": 2261,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/legacy_v03/solar_reference.py",
+      "sha256": "6cef650e69b9414d0c0b06100e6a458583a811a9ffc75a5de88e8ba330bbefab"
+    },
+    "workflows/training/code/train_revised.py": {
+      "bytes": 15574,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/legacy_v03/train_revised.py",
+      "sha256": "d91e524e143f9e8db07304a004748cbf22dd56f637d37f77c5f9b0bbc1055c46"
+    },
+    "workflows/training/code/validation_core.py": {
+      "bytes": 12917,
+      "origin": "v11_1_temporal_confirmation_execution.zip::vendor/legacy_v03/validation_core.py",
+      "sha256": "27efd157cefc9fe970c27d1a781f43891235dbd0a8400614548e5cebf41f75e2"
+    },
+    "workflows/visual_controls/code/audit_training_scalers.py": {
+      "bytes": 2671,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/code/audit_training_scalers.py",
+      "sha256": "7f07c6f02b78ccf50f3728f76f73b0ce51489a3d39fefbc1543c210b4267a3e7"
+    },
+    "workflows/visual_controls/code/audit_v06_exports.py": {
+      "bytes": 14197,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/code/audit_v06_exports.py",
+      "sha256": "917e9e779a635b9317d4266759c7d1474e2f6cebeef54619d445a7c781bc7f31"
+    },
+    "workflows/visual_controls/code/paired_analysis.py": {
+      "bytes": 4983,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/code/paired_analysis.py",
+      "sha256": "9280fe84f482b989efb4caf931e116b8b73da8e6834185718785e6cc772bd299"
+    },
+    "workflows/visual_controls/code/visual_controls.py": {
+      "bytes": 20624,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/code/visual_controls.py",
+      "sha256": "cf6632351f2f7423b44d3ebe34a2fa369c0554c42cad45b0a5c8c7f97b2ec762"
+    },
+    "workflows/visual_controls/docs/PROTOCOL.md": {
+      "bytes": 6975,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/docs/PROTOCOL.md",
+      "sha256": "afd80f480608c8a8689139d85131ebc27c193ce3aa14b114fdfafdc590068a4f"
+    },
+    "workflows/visual_controls/tests/test_v07.py": {
+      "bytes": 8918,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/tests/test_v07.py",
+      "sha256": "ee7641db6d39875d430f99f09352e4005c47db6f6ade5f6167ec2a0402babec9"
+    },
+    "workflows/visual_controls/vendor_v06/code/evaluate_stage.py": {
+      "bytes": 8081,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/vendor_v06/code/evaluate_stage.py",
+      "sha256": "a24be73499a22c4662f15e6876aabd46a8ae65b4756efbd826a82af9c8e69fc1"
+    },
+    "workflows/visual_controls/vendor_v06/code/external_models.py": {
+      "bytes": 9879,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/vendor_v06/code/external_models.py",
+      "sha256": "eed7df79235e35e3e5d668357534154d636af2745e2bf6278f25ac6947676117"
+    },
+    "workflows/visual_controls/vendor_v06/code/protocol.py": {
+      "bytes": 2923,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/vendor_v06/code/protocol.py",
+      "sha256": "183a893870f6b5ec3141033f08d8bafcd60e3eeff9f89a21dcaa65fb85f2e1d1"
+    },
+    "workflows/visual_controls/vendor_v06/code/run_stage.py": {
+      "bytes": 8772,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/vendor_v06/code/run_stage.py",
+      "sha256": "e82e6b9b06e0c85d792f5e88cf70acb8e943bd6518a419e314a88974f7c56c68"
+    },
+    "workflows/visual_controls/vendor_v06/code/source_controls.py": {
+      "bytes": 4661,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/vendor_v06/code/source_controls.py",
+      "sha256": "c00698d4e6595e613b0303b20f0e15e2d50a92fe7d4c6847640b38f8d6605af2"
+    },
+    "workflows/visual_controls/vendor_v06/code/stage_data.py": {
+      "bytes": 7219,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/vendor_v06/code/stage_data.py",
+      "sha256": "31a259377898fd4d3276df6f89af3367759c6a6dc63874b9a5aad561f9dd1879"
+    },
+    "workflows/visual_controls/vendor_v06/code/stage_training.py": {
+      "bytes": 14017,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/vendor_v06/code/stage_training.py",
+      "sha256": "5583c2bb87b20d62642d5de361027976ab4db5ea13405859a6b4f54099f780a6"
+    },
+    "workflows/visual_controls/vendor_v06/docs/PROTOCOL.md": {
+      "bytes": 5867,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/vendor_v06/docs/PROTOCOL.md",
+      "sha256": "88b4f4845c6cd71450cacf13f0741b3bd1573fb6c6ceb42ce31b18600aba6964"
+    },
+    "workflows/visual_controls/vendor_v06/docs/REFERENCES.bib": {
+      "bytes": 764,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/vendor_v06/docs/REFERENCES.bib",
+      "sha256": "5e5ab65d14418c4c181facf65219e123a4d017c79b31bc1454bca4785e586bd3"
+    },
+    "workflows/visual_controls/vendor_v06/docs/SOURCE_MAPPING.md": {
+      "bytes": 6807,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/vendor_v06/docs/SOURCE_MAPPING.md",
+      "sha256": "ecdde5360a07dfc1e0ee109c22247e9b46ac900d67a40bf34511261bedec55eb"
+    },
+    "workflows/visual_controls/vendor_v06/docs/source_file_provenance.json": {
+      "bytes": 601,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/vendor_v06/docs/source_file_provenance.json",
+      "sha256": "186be73f5f162fa4e82aa5d806c86005b36cbf93fed1010fc904163df310103b"
+    },
+    "workflows/visual_controls/vendor_v06/legacy_v03/checkpoints.py": {
+      "bytes": 4714,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/vendor_v06/legacy_v03/checkpoints.py",
+      "sha256": "1786f5bbfb210ebb89cce014d55061a6140e380be4547c782633eca4c9b7ec68"
+    },
+    "workflows/visual_controls/vendor_v06/legacy_v03/image_data.py": {
+      "bytes": 1462,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/vendor_v06/legacy_v03/image_data.py",
+      "sha256": "2f73a4a4278c8d8158500af68413b1c1142f1b2857209d7e7fdb3be39df82b71"
+    },
+    "workflows/visual_controls/vendor_v06/legacy_v03/models.py": {
+      "bytes": 6344,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/vendor_v06/legacy_v03/models.py",
+      "sha256": "d00dfafc63243007525b6ed7e412873fa737af665119776c1a67df8d9e38a93e"
+    },
+    "workflows/visual_controls/vendor_v06/legacy_v03/solar_reference.py": {
+      "bytes": 2261,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/vendor_v06/legacy_v03/solar_reference.py",
+      "sha256": "6cef650e69b9414d0c0b06100e6a458583a811a9ffc75a5de88e8ba330bbefab"
+    },
+    "workflows/visual_controls/vendor_v06/legacy_v03/train_revised.py": {
+      "bytes": 15574,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/vendor_v06/legacy_v03/train_revised.py",
+      "sha256": "d91e524e143f9e8db07304a004748cbf22dd56f637d37f77c5f9b0bbc1055c46"
+    },
+    "workflows/visual_controls/vendor_v06/legacy_v03/validation_core.py": {
+      "bytes": 12917,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/vendor_v06/legacy_v03/validation_core.py",
+      "sha256": "27efd157cefc9fe970c27d1a781f43891235dbd0a8400614548e5cebf41f75e2"
+    },
+    "workflows/visual_controls/vendor_v06/tests/test_stage.py": {
+      "bytes": 11644,
+      "origin": "v07_visual_controls_execution.zip::E_SPIKE_X_Stage_v0_7/vendor_v06/tests/test_stage.py",
+      "sha256": "a01e7afd9fb5c8bcaf31e826dc088b6b2c44be6c178b230596db0c52bb820711"
+    }
+  },
+  "scope": "unchanged scientific source bytes; reorganized source-only tree",
+  "source_snapshot": "cf7f68bfc5e7be5df9ec62906ca2592b5310e578"
+}

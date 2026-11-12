@@ -1,5 +1,0 @@
-Matched controls separate visual information from numerical re-correction.
-An hour-ahead visual benefit recurs in two frozen same-site monthly tests.
-Gate regularization can suppress a useful frozen-reference correction.
-Forecast accuracy does not ensure improved PV-battery operation.
-Conventional visual forecasts remain strong; no general SNN advantage is shown.

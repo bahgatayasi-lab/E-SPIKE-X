@@ -1,33 +1,35 @@
-# Python
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-*.so
+# Local environments and interpreter caches
 .venv/
 venv/
-env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
 .ipynb_checkpoints/
-
-# Data and generated outputs
-data/zips/*
-data/csv/*
-!data/zips/.gitkeep
-!data/csv/.gitkeep
-cache/images/*
-!cache/images/.gitkeep
-runs/*
-!runs/.gitkeep
-figures/*
-!figures/.gitkeep
-
-# Large model/checkpoint outputs
+# External research data, fitted models and generated outputs
+data/
+cache/
+runs/
+outputs/
+revisions/
 *.pt
 *.pth
 *.ckpt
-*.onnx
-
-# OS/editor
+*.npz
+*.npy
+*.joblib
+*.zip
+*.csv
+*.csv.gz
+# Manuscripts and author-facing submission material are managed separately
+*.docx
+*.pdf
+*.tex
+# Credentials and local editor files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
 .DS_Store
 Thumbs.db
 .vscode/

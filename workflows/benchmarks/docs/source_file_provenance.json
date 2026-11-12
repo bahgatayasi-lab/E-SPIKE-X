@@ -1,0 +1,12 @@
+{
+  "TMMF": {
+    "filename": "19-2023-A Transformer-based multimodal-learning framework using sky images for ultra-short-term solar.pdf",
+    "sha256": "77b171a395b1e259b5f3d1e6df715235324a8f2e8c67bf0078cdd6cc3c4c2aa0",
+    "source": "User-supplied full paper; no author code included"
+  },
+  "WA-CNN": {
+    "filename": "18-2024-Enhancing_Sola_Forecasting_Accuracy_A_Fusion_of_Sky_Images_and_Meteorological_Data_with_Channel-Wise_Attention.pdf",
+    "sha256": "5cd1ae437ca1f74cbf90c479db9bdc301ab698776c52ce71b0b83abfd4412de9",
+    "source": "User-supplied full paper; no author code included"
+  }
+}
