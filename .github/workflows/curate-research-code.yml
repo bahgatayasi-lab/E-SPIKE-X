@@ -1,0 +1,43 @@
+name: Curate research source tree
+on:
+  push:
+    branches: [maintenance/journal-neutral-curation]
+    paths: ['.maintenance/**', '.github/workflows/curate-research-code.yml']
+permissions:
+  contents: write
+jobs:
+  curate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: cf7f68bfc5e7be5df9ec62906ca2592b5310e578
+      TARGET: release/research-code-2026-11-12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build and check isolated source tree
+        run: |
+          set -euo pipefail
+          python3 .maintenance/curate_repository.py --source "$PWD" --destination "$RUNNER_TEMP/curated"
+          python3 "$RUNNER_TEMP/curated/tools/check_repository.py"
+      - name: Commit to a separate review branch only
+        run: |
+          set -euo pipefail
+          git fetch origin main archive/development-record-2026-11-12
+          test "$(git rev-parse origin/main)" = "$BASE"
+          test "$(git rev-parse origin/archive/development-record-2026-11-12)" = "$BASE"
+          if git ls-remote --exit-code --heads origin "$TARGET" >/dev/null; then
+            echo 'Target branch already exists; refusing overwrite.'
+            exit 1
+          fi
+          git worktree add -b "$TARGET" "$RUNNER_TEMP/curated-tree" "$BASE"
+          rsync -a --delete --exclude=.git --exclude=.github "$RUNNER_TEMP/curated/" "$RUNNER_TEMP/curated-tree/"
+          python3 "$RUNNER_TEMP/curated-tree/tools/check_repository.py"
+          git -C "$RUNNER_TEMP/curated-tree" config user.name 'github-actions[bot]'
+          git -C "$RUNNER_TEMP/curated-tree" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C "$RUNNER_TEMP/curated-tree" add -A
+          test -z "$(git -C "$RUNNER_TEMP/curated-tree" diff --cached --name-only -- .github)"
+          git -C "$RUNNER_TEMP/curated-tree" commit -m 'Organize current research software; archive submission materials outside main'
+          git -C "$RUNNER_TEMP/curated-tree" push origin "HEAD:refs/heads/$TARGET"
+          git -C "$RUNNER_TEMP/curated-tree" rev-parse HEAD
