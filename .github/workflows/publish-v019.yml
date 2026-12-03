@@ -1,0 +1,43 @@
+name: Publish verified v0.19 artifacts
+on:
+  push:
+    branches: ['release/v0.19-public']
+    paths: ['.github/workflows/publish-v019.yml']
+permissions:
+  contents: write
+concurrency:
+  group: espikex-publication-v019
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install encrypted-handoff dependency
+        run: python -m pip install 'cryptography>=43,<47'
+      - name: Keep workflow configuration changes separate from artifact publication
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path('.release-intake/publish.py')
+          text = p.read_text()
+          old = "  (work/'.github/workflows/curate-research-code.yml').unlink(missing_ok=True)"
+          assert text.count(old) == 1
+          text = text.replace(old, '  # Existing CI workflows are preserved by this publication job.')
+          old = "  for rel in records:\n   p=work/rel; p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(z.read(rel))"
+          assert text.count(old) == 1
+          text = text.replace(old, "  for rel in records:\n   if rel.startswith('.github/'): continue\n   p=work/rel; p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(z.read(rel))")
+          compile(text, str(p), 'exec')
+          p.write_text(text)
+          PY
+      - name: Validate archives, publish source snapshot and release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -u .release-intake/publish.py
