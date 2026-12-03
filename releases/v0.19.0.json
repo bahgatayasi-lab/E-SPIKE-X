@@ -1,0 +1,29 @@
+{
+  "tag": "v0.19.0",
+  "manuscript_version": "v0.19",
+  "date": "2026-12-03",
+  "repository": "https://github.com/bahgatayasi-lab/E-SPIKE-X",
+  "release_url": "https://github.com/bahgatayasi-lab/E-SPIKE-X/releases/tag/v0.19.0",
+  "assets": {
+    "S1": {
+      "name": "E_SPIKE_X_Software_S1_v0.19.zip",
+      "bytes": 451256,
+      "sha256": "28f5e80689aa37ce7ddcadc4a7c374f9b459bc01f6be8d17749b6b81e7844f49",
+      "manifested_files": 121,
+      "origin_sha256": "e9ed556703a9d1b587c906b35dd67d4b8e2d6973a5346047642856f1f56a72f2"
+    },
+    "D1": {
+      "name": "E_SPIKE_X_Research_Data_D1_v0.19.zip",
+      "bytes": 72060250,
+      "sha256": "d97fea7e80a2117d47f6a4b3815e6d6ca911f3d9ca038a3bb3426baab62e7933",
+      "manifested_files": 1256,
+      "origin_sha256": "81e75c5bb3410d10b079aeadb530df3371d6c34c7a36c85de400b7d2364c01fa"
+    }
+  },
+  "scientific_payload_changed": false,
+  "raw_images_included": false,
+  "trained_weights_included": false,
+  "full_minute_traces_included": false,
+  "article_publication_claimed": false,
+  "doi": null
+}

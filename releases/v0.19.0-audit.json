@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "release": "v0.19.0",
+  "base_commit": "bdee4e7175cfc5168a8180858d67322c90e34ec7",
+  "workflow_run": "47084293953",
+  "manifested_S1_files": 121,
+  "manifested_D1_files": 1256,
+  "figure_files": 22,
+  "workflow_files": 102,
+  "unchanged_existing_python_checks": 78,
+  "original_scientific_payloads_changed": false,
+  "new_training_or_simulation": false,
+  "scope": "artifact hashes, safe packaging, Python syntax and repository integrity; no new experimental execution",
+  "tests": [
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "tools/check_repository.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "tools/check_public_release.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "tests/test_public_release.py"
+      ],
+      "returncode": 0
+    }
+  ]
+}

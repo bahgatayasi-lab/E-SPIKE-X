@@ -1,0 +1,17 @@
+\newcommand{\TableMonthlyOperation}{%
+\begin{table}[tbp]\centering\small
+\caption{Primary 500~kWh/500~kW battery, 10~kW/min ramp limit: whole-month primary endpoints (\%). July inherits June's state. Learned-method values average three seed-specific operation metrics.}\label{tab:monthlyoperation}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+Forecast/policy &\shortstack{June\\ramp}&\shortstack{June\\curtail.}&\shortstack{July\\ramp}&\shortstack{July\\curtail.}\\\midrule
+Numerical GHI + cloud &0.5779&0.6312&0.4301&0.3480\\
+CNN direct RGB &0.5270&0.5284&0.4047&0.3467\\
+WA-CNN-adapted &0.5370&0.4883&0.4458&0.3624\\
+TMMF-adapted &0.5509&0.5181&0.4704&0.3532\\
+Joint gated SNN &0.5587&0.7359&0.4757&0.3761\\
+Frozen SNN, no penalty (P50) &0.6312&0.6670&0.5055&0.3246\\
+Persistence + same MPC &0.6875&0.7274&0.6407&0.3815\\\midrule
+Reactive BESS$^{*}$ &0.3611&0.4136&0.5063&0.0977\\
+Unbuffered PV$^{*}$ &15.9379&0.0000&10.6564&0.0000\\\bottomrule
+\end{tabularx}
+\par\smallskip\footnotesize $^{*}$Different control policy; contextual reference, not a same-MPC forecast attribution comparison.
+\end{table}}

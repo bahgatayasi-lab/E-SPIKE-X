@@ -51,11 +51,14 @@ def check(root=ROOT):
     plan = root / "workflows/pv_bess/reference/v08_locked_plan.json"
     if hashlib.sha256(plan.read_bytes()).hexdigest() != ident["v08_lock_sha256"]:
         errors.append("Frozen plant plan identity mismatch")
+    figure_files = set(json.loads((root / "FIGURE_MANIFEST.json").read_text())["files"])
     forbidden = {".docx", ".pdf", ".tex", ".zip", ".pt", ".pth", ".npz", ".joblib"}
     for p in root.rglob("*"):
         if ".git" in p.parts or "__pycache__" in p.parts:
             continue
-        if p.is_file() and p.suffix.lower() in forbidden:
+        rel = str(p.relative_to(root))
+        permitted_figure = p.suffix.lower() == ".tex" and rel in figure_files
+        if p.is_file() and p.suffix.lower() in forbidden and not permitted_figure:
             errors.append("Not part of a source-only release: " + str(p.relative_to(root)))
     for rel in ["README.md", "docs/DATA.md", "docs/REPRODUCING.md", "HISTORY.md", "CITATION.cff", "LICENSE"]:
         if not (root / rel).is_file():

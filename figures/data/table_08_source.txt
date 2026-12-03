@@ -1,0 +1,15 @@
+\newcommand{\TableCombinedOperation}{%
+\begin{table}[tbp]\centering\small
+\caption{Primary continuous 61-day totals and final SOC. Terminal adjustment uses the actual beginning and ending battery states.}\label{tab:combinedoperation}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+Forecast/policy &\shortstack{Throughput\\(MWh)}&\shortstack{Adjusted export\\(MWh)}&\shortstack{Final SOC\\(\%)}\\\midrule
+Numerical GHI + cloud &57.712&391.050&44.12\\
+CNN direct RGB &58.238&391.232&42.14\\
+WA-CNN-adapted &57.752&391.309&46.71\\
+TMMF-adapted &57.439&391.283&45.70\\
+Joint gated SNN &59.091&390.712&45.92\\
+Frozen SNN, no penalty (P50) &56.125&391.107&44.13\\
+Persistence + same MPC &56.828&390.839&49.21\\\midrule
+Reactive BESS$^{*}$ &34.980&393.169&33.60\\\bottomrule
+\end{tabularx}
+\end{table}}

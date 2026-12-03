@@ -1,0 +1,23 @@
+\newcommand{\TableRetrospective}{%
+\begin{table}[tbp]\centering\small
+\caption{Retrospective test RMSE (\wm{}) on 971 common issues. Neural entries are means over three seeds. Bold denotes the smallest mean per horizon.}\label{tab:retro}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+Model & 10 min & 20 min & 30 min & 60 min \\\midrule
+Persistence &156.00&193.01&213.37&266.95\\
+Smart persistence &153.64&186.11&200.92&230.88\\
+Ridge, GHI + cloud &146.53&178.51&200.21&252.90\\
+Boosted trees, GHI + cloud &158.66&181.19&199.86&228.95\\
+Numerical MLP, GHI &146.26&174.63&191.15&222.69\\
+Numerical MLP, GHI + cloud &148.11&177.06&192.60&219.42\\
+CNN direct, events &145.06&170.79&186.08&206.89\\
+CNN gated, events &142.29&166.72&182.76&205.33\\
+SNN direct, events &146.82&170.43&186.26&215.11\\
+SNN gated, events &144.81&171.14&188.76&215.88\\
+SNN ungated, events &144.26&168.10&184.15&210.78\\
+SNN frozen gated, events &148.04&177.01&192.54&219.25\\
+CNN direct, RGB &140.71&165.27&\textbf{178.44}&193.96\\
+SNN direct, RGB &147.77&169.10&182.44&197.40\\
+TMMF-adapted &146.99&168.12&183.94&209.50\\
+WA-CNN-adapted &\textbf{136.34}&\textbf{161.91}&178.70&\textbf{193.75}\\\bottomrule
+\end{tabularx}
+\end{table}}

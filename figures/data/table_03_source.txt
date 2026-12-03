@@ -1,0 +1,15 @@
+\newcommand{\TableJune}{%
+\begin{table}[tbp]\centering\small
+\caption{Frozen June 2026 RMSE (\wm{}) on 1,568 common issues. P50 denotes a median forecast from a quantile model. Values average three seed-specific metrics.}\label{tab:june}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+Forecaster &10 min&20 min&30 min&60 min\\\midrule
+Smart persistence &155.30&178.71&194.24&210.55\\
+Numerical GHI + cloud &142.83&162.31&175.71&201.71\\
+CNN direct RGB &139.32&158.42&170.20&187.10\\
+WA-CNN-adapted &141.06&160.74&172.38&184.34\\
+TMMF-adapted &\textbf{137.12}&\textbf{152.60}&\textbf{164.05}&\textbf{179.10}\\
+Joint gated SNN &143.14&164.18&181.77&216.15\\
+Frozen SNN, no penalty (P50) &142.90&163.02&175.71&192.58\\
+Visual-withheld control (P50) &143.71&164.81&179.48&202.83\\\bottomrule
+\end{tabularx}
+\end{table}}

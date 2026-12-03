@@ -1,0 +1,53 @@
+{
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "platform": "Linux",
+    "machine": "x86_64"
+  },
+  "code_hashes": {
+    "common.py": "88c0f93b57e03d6ffa0b01dfd8bb64d81ec2cfe59ad9b345a2f062e97c51c76f",
+    "mpc.py": "96bd8b34c237b7c829f04004ae04f65d15ecb9d09bcdb085bc575e0cfd5045ab",
+    "physics.py": "7bfba74d439e546fb1de7cc5af8db5e67c86d57dab46c7974400df804f7aa3e8",
+    "prepare.py": "3d1d3489e532abf1fc15c5ee23f597742010d5d715d4478201b4a84f5b6e15ab",
+    "replay.py": "9654b6092dee072fcdaa74fd80ffb66e9167efb09e819508c5a67a073bee3c2d",
+    "run_pv_bess.py": "a3210e49e82d10a3008cbc2274968c34122683ba901f5044087b8ef1820f326f"
+  },
+  "unit_tests": {
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "log": "LOCAL_TESTS.log"
+  },
+  "real_input_preparation": {
+    "minutes": 36000,
+    "days": 25,
+    "forecast_issues": 971,
+    "forecast_products": 18,
+    "supported_minutes": 9710,
+    "fallback_minutes": 26290,
+    "raw_target_max_differences_wm2": [
+      5.859375005456968e-05,
+      5.859375005456968e-05,
+      5.859375005456968e-05,
+      5.859375005456968e-05
+    ]
+  },
+  "real_day_integration": {
+    "methods": 21,
+    "minute_steps": 30240,
+    "milp_solves": 2736,
+    "max_conservation_residual": 1.1368683772161603e-13,
+    "scope": "First real replay day, primary scenario; implementation check only, not full operational study"
+  },
+  "synthetic_workflow_test": {
+    "trajectories": 105,
+    "summary_rows": 315,
+    "scope": "Synthetic one-day integration test of all 105 paths, not the real operational study",
+    "evidence_manifest_files_verified": 532
+  },
+  "full_real_operational_campaign_executed": false,
+  "colab_execution_tested": false
+}

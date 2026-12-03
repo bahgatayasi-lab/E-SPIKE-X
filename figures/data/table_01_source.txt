@@ -1,0 +1,13 @@
+\newcommand{\TableCohort}{%
+\begin{table}[tbp]\centering\small
+\caption{Chronological evaluation cohorts. All model comparisons within a partition use the same eligible issues. The operational timelines are separate, complete minute replays.}\label{tab:cohort}
+\begin{tabularx}{\linewidth}{@{}lYrY@{}}\toprule
+Partition & Period & Issues & Use \\\midrule
+Training & Aug., Sep., Nov. 2025; Jan.--Feb. 2026 & 5,720 & Weight and scaler fitting \\
+Validation & 1--14 Apr. 2026 & 613 & Stopping, selection, diagnostics \\
+Calibration & 15--28 Apr. 2026 & 651 & Interval expansion only \\
+Retrospective test & 29 Apr.--23 May 2026 & 971 & Previously inspected test; 20 observed days \\
+Temporal primary & June 2026 & 1,568 & Frozen models; 30 observed days \\
+Temporal replication & July 2026 & 1,566 & Same frozen policy; 31 observed days \\\bottomrule
+\end{tabularx}
+\end{table}}

@@ -89,3 +89,7 @@ Training/inference and evidence replay require external data and weights.
 The lightweight repository check is not a claim of fresh end-to-end numerical
 reproduction, and new fitted trajectories need not be bitwise equal across
 hardware. See the locked scientific protocols for their actual tolerances.
+
+## Public evaluation artifacts
+
+Release v0.19.0 provides Software S1 and Research Data D1; see [DATA.md](DATA.md). Validate downloads using `python tools/check_public_release.py --assets /path/to/downloads`. D1 supports inspection and recalculation from saved predictions and summaries, but is not the full raw-image, checkpoint or minute-trace archive. Do not substitute this subset for the full evidence ZIPs expected by historical identity checks.

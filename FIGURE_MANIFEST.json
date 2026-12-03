@@ -1,0 +1,114 @@
+{
+  "files": {
+    "figures/data/operational_period_summary_by_family.csv": {
+      "bytes": 138959,
+      "sha256": "cc466f949e9908db70267b50206ad5996d9a8d66c61927b93dde9cd9ab69e9ac",
+      "origin": "Software Supplement S1"
+    },
+    "figures/data/operational_summary_by_family.csv": {
+      "bytes": 45409,
+      "sha256": "5a23e158046a6051c5d76091cdcade5bf137567d94451a49d28aed24e1a60ddc",
+      "origin": "Software Supplement S1"
+    },
+    "figures/data/table_01_source.txt": {
+      "bytes": 875,
+      "sha256": "5452bc945a50c1b7e878f3cc8e0594224d944c9d80d3f4a986bd93cf50f244d3",
+      "origin": "Software Supplement S1"
+    },
+    "figures/data/table_02_source.txt": {
+      "bytes": 1212,
+      "sha256": "030a4613c51ae8a03aceafeecb425c0c6ccf2059b0560858b5ebd5ef5cf15428",
+      "origin": "Software Supplement S1"
+    },
+    "figures/data/table_03_source.txt": {
+      "bytes": 818,
+      "sha256": "31c96edad4e887ac2e1b610b4bfaf95cf018b80fe43dd349d7d9ac192ce0e4e4",
+      "origin": "Software Supplement S1"
+    },
+    "figures/data/table_04_source.txt": {
+      "bytes": 765,
+      "sha256": "2b1af75cd8640652d9bdd151ea9eb9cb75666ffc0eb8bc6188c42cb5e1195359",
+      "origin": "Software Supplement S1"
+    },
+    "figures/data/table_05_source.txt": {
+      "bytes": 892,
+      "sha256": "876c1d08165a57ed29aa2c9b69f7953688149c4d447a98d9f0d9fd34664db872",
+      "origin": "Software Supplement S1"
+    },
+    "figures/data/table_06_source.txt": {
+      "bytes": 520,
+      "sha256": "5953e7bd33406a9d01c2533504c98dc3bf655b87a830a1e1f44b07a2223c2afe",
+      "origin": "Software Supplement S1"
+    },
+    "figures/data/table_07_source.txt": {
+      "bytes": 1109,
+      "sha256": "072b18d82c7b7e42ae6d891fc08433b7496b0eba8f732b9a8db0b946cbfc63e3",
+      "origin": "Software Supplement S1"
+    },
+    "figures/data/table_08_source.txt": {
+      "bytes": 797,
+      "sha256": "31571bccb62fe2e34af41060bf54dd0fb1976bd8db90951e7fb2cd9f7cd39f53",
+      "origin": "Software Supplement S1"
+    },
+    "figures/data/temporal_family_summary.csv": {
+      "bytes": 48128,
+      "sha256": "22b42a60b6b622294d4ce31d81590478b451e492a33e10635719e14951d1575d",
+      "origin": "Software Supplement S1"
+    },
+    "figures/data/temporal_metrics_by_model_seed.csv": {
+      "bytes": 81015,
+      "sha256": "b55dabfcd6eb0b7604459b75c015fd5f745109227fd68986116ee03b6c08970b",
+      "origin": "Software Supplement S1"
+    },
+    "figures/data/temporal_predeclared_rmse_contrasts.csv": {
+      "bytes": 7163,
+      "sha256": "82f9f21eee77631e3f87116c9a8e30ad3ae74e50785a992a626e5f16627b4a96",
+      "origin": "Software Supplement S1"
+    },
+    "figures/source/diagram_architecture.tex": {
+      "bytes": 2370,
+      "sha256": "f415e434e00f88907dfd46036aa7186933d39d562c6db47eb6a8fad3e16f1ef2",
+      "origin": "Software Supplement S1"
+    },
+    "figures/source/figure_01.tex": {
+      "bytes": 529,
+      "sha256": "223826fb7d6594707f29241e32fb77395d582e39933efe90d0b99ce5f2b3cea4",
+      "origin": "Software Supplement S1"
+    },
+    "figures/source/figure_02.tex": {
+      "bytes": 533,
+      "sha256": "35183286a6ca9a5e35e3b8a161425e47e2a71a24ac27249a9fc4bb95f01d4546",
+      "origin": "Software Supplement S1"
+    },
+    "figures/source/figure_03.tex": {
+      "bytes": 533,
+      "sha256": "f9b89b84ad8ef32ec8540d31b25e81a03fd71910ee7c920d583df87e355e64f4",
+      "origin": "Software Supplement S1"
+    },
+    "figures/source/figure_04.tex": {
+      "bytes": 533,
+      "sha256": "c55771858f5bfa01482ede7cdfe4dc6700d2c3aa5eda6482b226d62eaf126ecb",
+      "origin": "Software Supplement S1"
+    },
+    "figures/source/figure_05.tex": {
+      "bytes": 530,
+      "sha256": "8e3c1c779b17915012dd35fdcbfe4664f8bc0ca3b472504b46794a8f105e9df5",
+      "origin": "Software Supplement S1"
+    },
+    "figures/source/figure_06.tex": {
+      "bytes": 529,
+      "sha256": "9fc90138eb150014b245cd93aa50bbfc252cfa2685f3c2bb98c54648f1283dce",
+      "origin": "Software Supplement S1"
+    },
+    "figures/source/figure_07.tex": {
+      "bytes": 528,
+      "sha256": "1a453fb5847762504260355e2b766a59fd3faf5ddffc71bf96bf40365c92056e",
+      "origin": "Software Supplement S1"
+    },
+    "figures/source/figure_08.tex": {
+      "bytes": 530,
+      "sha256": "ade2357d76bd2d5d7d8688c8914396efdd1e4d51c5b724bc7553409fa2e81a18",
+      "origin": "Software Supplement S1"
+    }
+  }
+}

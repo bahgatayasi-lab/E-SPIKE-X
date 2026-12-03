@@ -26,3 +26,7 @@ The dated record documents the development trajectory. It is not, by itself, a
 claim of exclusive scientific priority, patent priority, or prior journal
 publication. Detailed historical material remains available to the authors in
 the preserved snapshot.
+
+## Public artifacts v0.19.0 (3 December 2026)
+
+Public software and numerical evidence accompany manuscript v0.19. Scientific payloads are unchanged from the archived S1/D1 supplied with that manuscript; only public packaging, documentation and citation metadata were updated. The functional workflow layout and earlier Git history remain. No training or inference was rerun for this release.

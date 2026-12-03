@@ -1,49 +1,64 @@
-# Data and required artifacts
+# Data and computational artifacts
 
-## Observations
+## Public numerical evidence
 
-Inputs originate from the SRRL Baseline Measurement System (BMS) and ASI services:
-- BMS irradiance: https://midcdmz.nlr.gov/apps/sitehome.pl?site=BMS
-- ASI imagery/cloud products: https://midcdmz.nlr.gov/apps/sitehome.pl?site=SRRLASI
-- BMS data citation: Andreas and Stoffel, DOI 10.5439/1052221.
+[Research Data D1](https://github.com/bahgatayasi-lab/E-SPIKE-X/releases/tag/v0.19.0) contains 1,256 unchanged, manifested payload files.
+The GitHub release is tied to manuscript v0.19. Files were selected by documented
+directory/type rules, not by favorable model results. No scientific values were
+changed in this repository publication.
 
-The recorded study uses minute GHI, camera-11 ASI images, BRBG cloud cover and CDOC
-total/thick/thin cloud products. Inputs are matched backward; targets use exact
-future minutes. Ten consecutive raw frames at ten-minute spacing form the
-90-minute visual window. Source clocks use fixed MST (UTC-7).
+| Directory in D1 | Contents |
+|---|---|
+| `forecasts/common_cohort/` | Saved development/calibration/test predictions and configurations |
+| `forecasts/visual_diagnostics/` | Image-perturbation results |
+| `forecasts/external_and_penalty/` | External-adapter and gate-penalty records |
+| `forecasts/matched_information/` | Matched direct-visual-input controls |
+| `forecasts/temporal/` | June/July predictions, interval calibration and metrics |
+| `operation/initial/` | Original 25-day operating summaries |
+| `operation/temporal/` | Continuous 61-day operating summaries |
+| `manuscript_tables/` | Editable displayed table values, not manuscript prose |
 
-Development months are August, September and November 2025 and January, February,
-April and May 2026. The common cohort has 5,720 training, 613 validation, 651
-calibration and 971 retrospective test issues. Frozen temporal evaluation retains
-1,568 June and 1,566 July 2026 issues. The earlier test informed development;
-the later months were author-attested unused before their fixed evaluation.
+`DATA_MANIFEST.json` describes D1 itself. Nested full-evidence manifests may list
+additional original files that are intentionally absent from this subset.
 
-## External workspace
+Forecast times and target/forecast values retain the original schema. GHI and
+errors are in W/m2; CSV fractions may be displayed as percentages in the paper.
+Three-seed summaries average metrics, not ensemble predictions. July inherits
+June's battery state. Do not reset it when interpreting the monthly summaries.
 
-The source code expects an external project directory, not manuscript files:
-```text
-PROJECT/
-  data/csv/                         # original development GHI/cloud CSVs
-  data/zips/                       # original ASI archives
-  cache/images/                    # camera-11 images
-  data/confirmation_2026/
-    2026-06/{csv,zips}/
-    2026-07/{csv,zips}/
-  revisions/v03_gpu/               # matched cohort, runs and checkpoints
-  revisions/v06_external_gate/     # external/penalty runs and optical flow
-  revisions/v07_visual_controls/   # information controls
-  revisions/v08_pv_bess/            # original locked plan and engine snapshot
-  revisions/v11_1_temporal_confirmation/reports/
-```
-These directory names remain because executable source and evidence identities
-refer to them. They are not folders of manuscript revisions in this repository.
+## Original sources and materials not bundled
 
-Exact replay additionally needs trained `best.pt`/checksum/configuration files,
-historical validation/calibration predictions and the archived evidence named by
-the protocol. Weights and evidence archives require a separate author-provided
-transfer. Provider observations may be downloaded separately subject to their
-terms; a later download is not assumed byte-identical to the frozen input.
+The measurements, sky images and cloud products originate from the public SRRL
+Baseline Measurement System and ASI services cited in the article. Preserve
+original source conventions and provider terms when obtaining them.
 
-Original GHI, images, checkpoint binaries and operational traces are not
-redistributed here. Request the required artifacts from the corresponding
-author and verify their recorded hashes. Never load an untrusted checkpoint.
+Raw image ZIPs, complete original monthly instrument CSVs, trained checkpoints,
+image/flow tensors and full minute-level simulation traces are not distributed in
+S1 or D1. Some normalized evaluation inputs and provenance records are included;
+these do not replace the full raw acquisition archive. The larger computational
+archive remains with the authors and can be requested from the corresponding
+author (bahgat.ayasi@aaup.edu).
+
+The original execution workspace contains `data/csv`, daily images/ZIPs,
+`revisions/v03_gpu`, `revisions/v06_external_gate`, visual-control outputs,
+`revisions/v08_pv_bess`, `revisions/v11_1_temporal_confirmation`, and
+`revisions/v13_temporal_pv_bess`. These internal identifiers preserve provenance;
+they are not separate public manuscript versions. The frozen workflows check
+exact archive identities. D1 is not a byte-for-byte substitute for the complete
+original evidence ZIPs expected by those checks.
+
+## Access and reuse
+
+Both code and D1 can be downloaded without requesting access to the repository.
+The project MIT license applies to software, not automatically to all source
+observations. The original data providers' terms remain applicable. No new blanket
+data license or DOI is inferred from public availability. Further deposits and
+additional permissions, if needed, should be documented rather than assumed.
+
+## Verification
+
+Use `python tools/check_public_release.py --assets /path/to/downloads` to verify
+the published archives and each original manifested payload file.
+Recomputing metrics from saved predictions is distinct from retraining models or
+re-solving every operational optimization. Full end-to-end reproduction needs
+the omitted raw artifacts, weights, exact input layout and recorded environments.

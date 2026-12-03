@@ -1,0 +1,11 @@
+\newcommand{\TableContrasts}{%
+\begin{table}[tbp]\centering\small
+\caption{Pre-specified one-hour RMSE differences (first minus second) and Bonferroni-adjusted percentile intervals (\wm{}). Adjustment covers 16 pair--horizon contrasts within each month. Negative values favor the first method.}\label{tab:contrasts}
+\begin{tabularx}{\linewidth}{@{}Ycc@{}}\toprule
+Pair &June difference [interval]&July difference [interval]\\\midrule
+Joint SNN -- numerical &\shortstack{$+14.44$\\$[1.20,28.96]$}&\shortstack{$+2.36$\\$[-10.61,14.20]$}\\
+CNN--RGB -- numerical &\shortstack{$-14.61$\\$[-26.89,-0.56]$}&\shortstack{$-11.31$\\$[-20.32,-0.90]$}\\
+WA-CNN -- numerical &\shortstack{$-17.37$\\$[-27.59,-7.09]$}&\shortstack{$-14.77$\\$[-25.26,-5.49]$}\\
+Visual present -- withheld &\shortstack{$-10.25$\\$[-16.83,-3.58]$}&\shortstack{$-6.97$\\$[-13.65,-1.53]$}\\\bottomrule
+\end{tabularx}
+\end{table}}

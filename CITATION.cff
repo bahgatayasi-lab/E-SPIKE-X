@@ -1,16 +1,24 @@
 cff-version: 1.2.0
-message: "Cite this research software and record the exact commit used. The associated manuscript is not represented here as an accepted publication."
-title: "E-SPIKE-X: multi-horizon solar irradiance forecasting and PV-battery evaluation"
+message: "Cite this research software release and record the exact commit. The associated manuscript is not represented as an accepted publication."
+title: "E-SPIKE-X: controlled neural fusion of sky images for solar forecasting and battery operation"
 type: software
+version: "0.19.0"
+date-released: "2026-12-03"
 authors:
   - family-names: Ayasi
     given-names: Bahgat
     orcid: "https://orcid.org/0000-0003-3430-9260"
-  - family-names: Garcia-Vico
-    given-names: Angel M.
+  - family-names: García-Vico
+    given-names: Ángel M.
     orcid: "https://orcid.org/0000-0003-1583-2128"
+  - family-names: Maree
+    given-names: Mohammed
+    orcid: "https://orcid.org/0000-0002-6114-4687"
+  - family-names: Ewais
+    given-names: Ahmed
+    orcid: "https://orcid.org/0000-0003-0035-9374"
 repository-code: "https://github.com/bahgatayasi-lab/E-SPIKE-X"
-url: "https://github.com/bahgatayasi-lab/E-SPIKE-X"
+url: "https://github.com/bahgatayasi-lab/E-SPIKE-X/releases/tag/v0.19.0"
 license: MIT
 keywords:
   - solar irradiance forecasting

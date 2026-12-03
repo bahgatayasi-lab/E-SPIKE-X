@@ -1,0 +1,12 @@
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage{amsmath,amssymb,graphicx,tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\pgfplotsset{compat=1.18}
+\newcommand{\wm}{\ensuremath{\mathrm{W\,m^{-2}}}}
+\input{figures.tex}\input{diagram_architecture.tex}
+\renewenvironment{figure}[1][]{\par\noindent}{\par}
+\renewcommand{\caption}[1]{}\renewcommand{\label}[1]{}
+\begin{document}\begin{minipage}{13cm}
+\FigOperation
+\end{minipage}\end{document}

@@ -1,0 +1,15 @@
+\newcommand{\TableJuly}{%
+\begin{table}[tbp]\centering\small
+\caption{Frozen July 2026 RMSE (\wm{}) on 1,566 common issues. Bold denotes the smallest mean per horizon.}\label{tab:july}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+Forecaster &10 min&20 min&30 min&60 min\\\midrule
+Smart persistence &163.33&185.77&190.77&216.19\\
+Numerical GHI + cloud &143.40&162.42&173.25&198.25\\
+CNN direct RGB &138.94&156.71&\textbf{165.00}&186.94\\
+WA-CNN-adapted &\textbf{138.74}&\textbf{155.02}&165.36&\textbf{183.49}\\
+TMMF-adapted &139.26&156.60&169.33&189.19\\
+Joint gated SNN &144.20&161.99&172.05&200.62\\
+Frozen SNN, no penalty (P50) &145.46&164.99&174.80&194.57\\
+Visual-withheld control (P50) &145.84&165.38&176.62&201.55\\\bottomrule
+\end{tabularx}
+\end{table}}

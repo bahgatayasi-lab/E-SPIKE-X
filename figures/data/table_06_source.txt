@@ -1,0 +1,11 @@
+\newcommand{\TableCoverage}{%
+\begin{table}[tbp]\centering\small
+\caption{One-hour empirical coverage (\%) of nominal 80\% intervals in the frozen temporal evaluation. April-derived interval expansions are unchanged; means are over three seeds.}\label{tab:coverage}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+Quantile model &June&July\\\midrule
+Numerical GHI + cloud &75.15&78.05\\
+SNN direct &67.75&75.86\\
+SNN joint gated &72.19&77.69\\
+Frozen SNN, no penalty &76.13&81.10\\\bottomrule
+\end{tabularx}
+\end{table}}

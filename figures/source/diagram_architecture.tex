@@ -1,0 +1,32 @@
+% Final architecture: the gate multiplies the residual, not its input head.
+\renewcommand{\FigArchitecture}{%
+\begin{figure}[tbp]\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[ebox,text width=1.9cm] (num) at (0,0) {GHI history\\+ cloud products};
+\node[ebox,text width=1.9cm] (ne) at (2.7,0) {Numerical MLP\\$f_t^{\rm num}$};
+\node[ebox,text width=1.8cm] (base) at (5.35,0) {Reference\\$\widetilde b_{t,h}$};
+\node[circle,draw,inner sep=3pt,font=\large] (sum) at (10.3,0) {$+$};
+\node[ebox,text width=2.4cm] (output) at (10.3,1.65) {Inverse target scale\\$\widehat y_{t,h}$};
+\node[ebox,text width=1.9cm] (img) at (0,-3.0) {Ten ASI frames\\$64\times64$};
+\node[ebox,text width=1.9cm] (event) at (2.7,-3.0) {Nine signed\\difference maps};
+\node[ebox,text width=1.9cm] (visual) at (5.35,-3.0) {CNN/SNN\\+ GRU\\$f_t^{\rm img}$};
+\node[ebox,text width=1.75cm,font=\footnotesize] (joint) at (7.8,-3.0) {Both\\embeddings};
+\node[ebox,text width=1.9cm] (res) at (10.3,-2.65) {Residual head\\$\widetilde\Delta_{t,h}$};
+\node[circle,draw,inner sep=3pt,font=\large] (prod) at (10.3,-1.25) {$\times$};
+\node[ebox,text width=1.9cm] (gate) at (10.3,-4.6) {Learned gate\\$\alpha_t$};
+\node[ebox,text width=3.0cm,font=\footnotesize] (proxy) at (7.3,-6.0) {Pre-issue variability\\and visual-rate proxies};
+\draw[earrow](num)--(ne);\draw[earrow](ne)--(base);\draw[earrow](base)--(sum);
+\draw[earrow](sum)--(output);
+\draw[earrow](img)--(event);\draw[earrow](event)--(visual);\draw[earrow](visual)--(joint);
+\draw[earrow](ne.south)--(2.7,-1.45)--(7.8,-1.45)--(joint.north);
+\draw[earrow](joint.east)--(9.05,-3.0)|-(res.west);
+\draw[earrow](joint.south)--(7.8,-4.6)--(gate.west);
+\draw[earrow](proxy.east)-|(gate.south);
+\draw[earrow](res)--(prod);\draw[earrow](prod)--(sum);
+\draw[earrow](gate.east)--(11.9,-4.6)--(11.9,-1.25)--node[above,font=\small]{$\alpha_t$}(prod.east);
+\node[align=center,font=\footnotesize,text width=12.4cm] at (5.3,-7.7) {Controls: direct fusion; $\alpha_t=1$; CNN versus SNN; RGB versus differences/events; joint versus frozen reference; visual information present versus withheld.};
+\end{tikzpicture}}
+\caption{Conditional residual fusion. Numerical and image embeddings enter both the residual head and gate; the gated correction is added to the reference before inverse target scaling. }\label{fig:architecture}
+\end{figure}}
+

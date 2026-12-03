@@ -1,68 +1,76 @@
 # E-SPIKE-X
 
-Research code for multi-horizon solar irradiance forecasting from all-sky images,
-irradiance history and cloud products, with fixed-controller photovoltaic-battery
-evaluation.
+Controlled neural fusion of sky images for solar forecasting and battery operation.
 
-## Scope
+Research code and numerical evidence accompanying manuscript **v0.19**.
+The repository is public. The versioned software and data release is **[v0.19.0](https://github.com/bahgatayasi-lab/E-SPIKE-X/releases/tag/v0.19.0)**;
+this is a research-artifact release, not a claim that the article has been accepted
+or published.
 
-The framework compares numerical prediction, conventional and spiking visual
-encoders, direct fusion and gated residual correction at 10, 20, 30 and 60 minutes.
-It includes quantile forecasts, matched component/information controls,
-frozen same-site temporal evaluation and hypothetical PV-BESS simulation.
-A useful visual input is not evidence of universal spiking superiority,
-calibrated confidence in the gate, or measured hardware energy savings.
+## Download
 
-## Code
+| Resource | Contents |
+|---|---|
+| [Software Supplement S1](https://github.com/bahgatayasi-lab/E-SPIKE-X/releases/download/v0.19.0/E_SPIKE_X_Software_S1_v0.19.zip) | Forecasting and PV-battery source components, protocols, tests, figure code and inputs |
+| [Research Data D1](https://github.com/bahgatayasi-lab/E-SPIKE-X/releases/download/v0.19.0/E_SPIKE_X_Research_Data_D1_v0.19.zip) | Saved forecasts, calibration records, operating summaries and provenance |
+| [Release inventory](releases/v0.19.0.json) | File sizes, SHA-256 checksums and correspondence to the manuscript |
+
+S1 and D1 preserve all **121** and **1,256** originally manifested payload files,
+respectively. Public packaging updates their READMEs and release metadata only.
+D1 is distributed as a release asset rather than inflating the Git source tree.
+
+## Workflows
 
 | Directory | Purpose |
 |---|---|
-| `workflows/training/` | Exact-history data preparation, common-cohort CNN/SNN training and classical references |
-| `workflows/benchmarks/` | Adapted WA-CNN/TMMF comparisons and paired gate-penalty experiment |
-| `workflows/visual_controls/` | Matched visual-retained/withheld training and sensitivity analysis |
-| `workflows/temporal_forecasting/` | Historical checkpoint verification and frozen June/July evaluation |
-| `workflows/pv_bess/` | Fixed plant/controller engine and continuous later-period replay |
-| `tools/check_repository.py` | Dependency-free source-integrity and packaging checks |
+| `workflows/training/` | Exact-history preparation, common-cohort training and numerical references |
+| `workflows/benchmarks/` | Adapted WA-CNN/TMMF comparisons and paired gate penalties |
+| `workflows/visual_controls/` | Matched visual-information controls and sensitivity analysis |
+| `workflows/temporal_forecasting/` | Historical checks and frozen June/July evaluation |
+| `workflows/pv_bess/` | Fixed plant/controller engine and continuous operating replay |
+| `figures/source/`, `figures/data/` | Reproducible figure sources and archived numeric inputs |
 
-Source files are extracted from the retained execution packages. Internal module
-names and identifiers are preserved to maintain checkpoint and provenance
-compatibility. Local vendored copies are deliberate: run each workflow in its own
-process/environment rather than combining similarly named modules.
-
-## Getting started
+Scientific source files retain their original module names and provenance.
+Read [Reproducing the experiments](docs/REPRODUCING.md) before executing a workflow.
+Dependencies and data layouts differ between stages.
 
 ```bash
 git clone https://github.com/bahgatayasi-lab/E-SPIKE-X.git
 cd E-SPIKE-X
 python tools/check_repository.py
+python tools/check_public_release.py
 ```
 
-Read [Reproducing the experiments](docs/REPRODUCING.md) for dependencies, inputs,
-entry points and safe output paths. The repository check uses only the Python
-standard library; it does **not** train models or regenerate reported results.
+After downloading the two release archives to a directory:
 
-## Data and model access
+```bash
+python tools/check_public_release.py --assets /path/to/downloads
+```
 
-Raw ASI images, instrument CSVs, trained checkpoints, saved prediction tables and
-minute-level operating traces are not bundled. Exact replay requires those
-external artifacts and the recorded run environments. See [Data and artifacts](docs/DATA.md).
-This is a source-code release, not a complete self-contained dataset or pretrained
-model download.
+These checks verify packaging, source hashes and syntax. They do not train models
+or certify a new end-to-end reproduction of the numerical experiments.
 
-## Research boundaries
+## Data and scope
 
-Temporal transfer is evaluated at one site and camera; it does not establish
-cross-site or all-season generalization. PV-BESS results are simulations, not
-measured plant performance. Probabilistic coverage and operating benefits depend
-on period and policy. Adapted external methods are not author-code replications.
+D1 makes the archived evaluation outputs available for inspection and recalculation.
+Raw ASI images, complete monthly source CSVs, trained weights, image/flow tensors
+and full minute-level operating traces are **not** included. Full re-execution
+requires those external artifacts and the recorded environments.
+See [Data and artifacts](docs/DATA.md) and [release notes](docs/PUBLIC_RELEASE.md).
 
-## Citation, history and license
+The study tests 10-, 20-, 30- and 60-minute forecasts, direct-image information
+controls, probabilistic calibration, later-month transfer and fixed-controller
+PV-battery simulations. It does not establish universal spiking superiority,
+cross-site generalization, measured hardware energy savings or field deployment.
 
-Use [CITATION.cff](CITATION.cff) to cite the software and record the exact commit
-used. No journal publication or DOI is assigned by this repository.
-[HISTORY.md](HISTORY.md) briefly records the project's development and preserved
-source snapshot. Manuscripts and submission correspondence are intentionally
-excluded from the active code tree.
+## Citation and authors
 
-The existing [MIT license](LICENSE) applies to project code; third-party data and
-dependencies retain their own terms.
+Bahgat Ayasi; Ángel M. García-Vico; Mohammed Maree; Ahmed Ewais.
+Use [CITATION.cff](CITATION.cff), cite the release, and record the exact commit.
+No article DOI or archived-deposit DOI is assigned by this repository.
+
+The [MIT license](LICENSE) applies to project software. Third-party observations
+and dependencies retain their own terms; it is not a blanket license for all
+research data. [HISTORY.md](HISTORY.md) records the development briefly.
+Manuscripts, author photos, submission documents and correspondence are excluded
+from the active research-code tree; previous Git history is preserved.
