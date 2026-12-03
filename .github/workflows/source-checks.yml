@@ -13,3 +13,27 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 tools/check_repository.py
+      - run: python3 tools/check_public_release.py
+      - run: python3 tests/test_public_release.py
+      - name: Verify publicly downloadable S1 and D1
+        if: github.event_name == 'push'
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, subprocess, sys, tempfile, urllib.request
+          meta = json.loads(pathlib.Path('releases/v0.19.0.json').read_text())
+          with tempfile.TemporaryDirectory(prefix='espikex-public-assets-') as folder:
+              for item in meta['assets'].values():
+                  url = meta['repository'] + '/releases/download/' + meta['tag'] + '/' + item['name']
+                  request = urllib.request.Request(url, headers={'User-Agent': 'E-SPIKE-X-public-validation'})
+                  target = pathlib.Path(folder) / item['name']
+                  with urllib.request.urlopen(request, timeout=180) as source, target.open('wb') as dest:
+                      total = 0
+                      for chunk in iter(lambda: source.read(1048576), b''):
+                          total += len(chunk)
+                          if total > item['bytes']:
+                              raise RuntimeError('Unexpected download size')
+                          dest.write(chunk)
+                  if total != item['bytes']:
+                      raise RuntimeError('Incomplete public download')
+              subprocess.run([sys.executable, 'tools/check_public_release.py', '--assets', folder], check=True)
+          PY
