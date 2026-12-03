@@ -1,6 +1,32 @@
 {
-  "status": "failed",
-  "run_id": "47084029051",
-  "error_type": "RemoteError",
-  "message": "GitHub API HTTP 504"
+  "status": "published",
+  "commit": "2bee5f9407d52ae62ec1ceb80d7f69f206fc3857",
+  "release": "https://github.com/bahgatayasi-lab/E-SPIKE-X/releases/tag/v0.19.0",
+  "assets": [
+    {
+      "name": "E_SPIKE_X_Research_Data_D1_v0.19.zip",
+      "size": 72060250,
+      "digest": "sha256:d97fea7e80a2117d47f6a4b3815e6d6ca911f3d9ca038a3bb3426baab62e7933",
+      "browser_download_url": "https://github.com/bahgatayasi-lab/E-SPIKE-X/releases/download/v0.19.0/E_SPIKE_X_Research_Data_D1_v0.19.zip"
+    },
+    {
+      "name": "E_SPIKE_X_Software_S1_v0.19.zip",
+      "size": 451256,
+      "digest": "sha256:28f5e80689aa37ce7ddcadc4a7c374f9b459bc01f6be8d17749b6b81e7844f49",
+      "browser_download_url": "https://github.com/bahgatayasi-lab/E-SPIKE-X/releases/download/v0.19.0/E_SPIKE_X_Software_S1_v0.19.zip"
+    },
+    {
+      "name": "publication_audit.json",
+      "size": 1005,
+      "digest": "sha256:4d76c1def433be246d060e479cfbfd13a2a12813dac4cc77d3a761f049b2216f",
+      "browser_download_url": "https://github.com/bahgatayasi-lab/E-SPIKE-X/releases/download/v0.19.0/publication_audit.json"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "size": 201,
+      "digest": "sha256:9254275ac82ca2b3c6a259185f8fa61be1b3c2cbe2e20ea2724f49e7838781f2",
+      "browser_download_url": "https://github.com/bahgatayasi-lab/E-SPIKE-X/releases/download/v0.19.0/SHA256SUMS.txt"
+    }
+  ],
+  "changed_repository_paths": 49
 }
